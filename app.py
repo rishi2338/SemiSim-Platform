@@ -563,6 +563,84 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 .stPlotlyChart{border:1px solid var(--lab-line);border-radius:8px;overflow:hidden;background:rgba(17,29,33,.28)}
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Workspace navigation — instrument-console treatment */
+section[data-testid="stSidebar"] [data-testid="stRadio"]{
+  margin:8px 0 18px;
+  padding:9px;
+  border:1px solid rgba(200,173,120,.13);
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(25,37,39,.82),rgba(13,21,23,.88));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 12px 28px rgba(0,0,0,.12);
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] > label{
+  display:none!important;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  counter-reset:workspace-item;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label{
+  counter-increment:workspace-item;
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:43px;
+  box-sizing:border-box;
+  padding:0 11px!important;
+  margin:0!important;
+  border:1px solid transparent;
+  border-radius:6px!important;
+  background:transparent;
+  color:#9eaaa5!important;
+  font:500 11px "DM Mono",Consolas,monospace;
+  letter-spacing:.025em;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:before{
+  content:counter(workspace-item,decimal-leading-zero);
+  display:inline-grid;
+  place-items:center;
+  width:25px;
+  height:24px;
+  flex:0 0 25px;
+  margin-right:12px;
+  border-right:1px solid rgba(200,173,120,.18);
+  color:#65746f;
+  font:9px "DM Mono",Consolas,monospace;
+  letter-spacing:0;
+  transition:color .2s ease,border-color .2s ease;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover{
+  transform:translateX(2px);
+  background:rgba(121,201,193,.055)!important;
+  border-color:rgba(121,201,193,.12);
+  color:#e6efeb!important;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){
+  background:linear-gradient(100deg,rgba(74,145,139,.22),rgba(200,173,120,.075))!important;
+  border-color:rgba(121,201,193,.23);
+  box-shadow:inset 2px 0 0 var(--lab-brass),0 5px 16px rgba(0,0,0,.12);
+  color:#eaf4ef!important;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked):before{
+  color:var(--lab-brass);
+  border-right-color:rgba(200,173,120,.38);
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p{
+  margin:0;
+  font-size:11px;
+  line-height:1.2;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:focus-within{
+  outline:1px solid rgba(121,201,193,.45);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label{transition:none!important}
+}
 </style>
 """, unsafe_allow_html=True)
 
