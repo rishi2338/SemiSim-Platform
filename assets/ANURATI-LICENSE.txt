@@ -1,0 +1,8 @@
+ANURATI FONT
+
+Typeface: Anurati Regular
+Designer: Emmeran Richard
+
+The font is bundled here for use in this personal project. The designer's Behance listing states that the free Anurati font is for personal use only. Commercial use requires the appropriate commercial license (Anurati Pro) from the designer.
+
+Source: https://www.behance.net/gallery/33704618/ANURATI-Free-font
