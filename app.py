@@ -566,136 +566,80 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 
 /* Expandable floating workspace navigation */
 .block-container{padding-bottom:7.5rem!important}
-div[data-testid="stRadio"]:has(input[type="radio"]){
+
+/* Centered workspace launcher */
+.st-key-workspace-menu{
   position:fixed!important;
-  z-index:999999!important;
-  left:calc(50% + 10.5rem)!important;
-  bottom:18px!important;
-  transform:translateX(-50%)!important;
-  width:78px!important;
-  margin:0!important;
-  padding:9px!important;
-  border:1px solid rgba(200,173,120,.25)!important;
-  border-radius:18px!important;
-  background:rgba(14,25,28,.94)!important;
-  box-shadow:0 16px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045)!important;
-  backdrop-filter:blur(22px) saturate(130%)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(130%)!important;
-  overflow:hidden!important;
-  transition:width .42s cubic-bezier(.2,.8,.2,1),padding .32s ease,border-radius .32s ease,box-shadow .32s ease!important;
+  z-index:1000001!important;
+  top:50%!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(760px,calc(100vw - 36px))!important;
+  padding:26px 28px 28px!important;
+  border:1px solid rgba(200,173,120,.34)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(17,34,43,.985),rgba(12,23,39,.985))!important;
+  box-shadow:0 28px 100px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(26px) saturate(135%)!important;
+  animation:workspacePop .28s cubic-bezier(.2,.8,.2,1) both!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"])>label{display:none!important}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:5px!important;
-  width:100%!important;
-  overflow:hidden!important;
-}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{
-  display:flex!important;
-  flex:0 0 0!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
-  width:0!important;
-  min-width:0!important;
-  min-height:46px!important;
-  padding:0!important;
-  margin:0!important;
-  border:1px solid transparent!important;
-  border-radius:13px!important;
-  background:transparent!important;
-  color:#9eaaa5!important;
-  opacity:0!important;
-  overflow:hidden!important;
-  white-space:nowrap!important;
-  transition:flex .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),padding .3s ease,opacity .2s ease,background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease!important;
-}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:before{
+.st-key-workspace-menu:before{
   content:"";
-  display:inline-grid!important;
-  place-items:center!important;
-  width:19px!important;
-  height:19px!important;
-  flex:0 0 19px!important;
-  margin:0!important;
-  border:0!important;
-  color:#82928c!important;
-  font:17px Georgia,serif!important;
+  position:fixed;
+  z-index:-1;
+  inset:-100vh -100vw;
+  background:rgba(2,8,15,.62);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
 }
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(1):before{content:"⌂"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(2):before{content:"◫"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(3):before{content:"◉"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(4):before{content:"◇"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(5):before{content:"∿"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(6):before{content:"◌"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(7):before{content:"◎"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(8):before{content:"▤"}
-/* Closed state: show only the active workspace icon. */
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked){
-  flex:0 0 46px!important;
-  width:46px!important;
-  opacity:1!important;
-  background:linear-gradient(110deg,rgba(82,164,154,.24),rgba(200,173,120,.14))!important;
-  border-color:rgba(121,201,193,.3)!important;
-  color:#eaf6ef!important;
+.st-key-workspace-menu [data-testid="stButton"]>button{
+  min-height:84px!important;
+  width:100%!important;
+  white-space:normal!important;
+  border:1px solid rgba(139,174,215,.16)!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,rgba(28,48,61,.9),rgba(15,29,44,.94))!important;
+  color:#dce9f8!important;
+  font:600 12px "DM Mono",Consolas,monospace!important;
+  letter-spacing:.04em!important;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease!important;
 }
-/* Open state: expand on hover or keyboard focus, revealing all workspaces. */
-div[data-testid="stRadio"]:has(input[type="radio"]):hover,
-div[data-testid="stRadio"]:has(input[type="radio"]):focus-within{
-  width:min(1100px,calc(100vw - 23rem))!important;
-  padding:9px 12px!important;
-  border-radius:18px!important;
-  box-shadow:0 20px 56px rgba(0,0,0,.44),0 0 0 1px rgba(121,201,193,.08)!important;
+.st-key-workspace-menu [data-testid="stButton"]>button:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(121,201,193,.65)!important;
+  background:linear-gradient(145deg,rgba(42,86,87,.7),rgba(27,44,62,.98))!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
+  color:#f3ffff!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"],
-div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"]{
-  justify-content:space-between!important;
+.st-key-workspace-trigger [data-testid="stButton"]>button{
+  min-width:44px!important;
+  width:44px!important;
+  height:42px!important;
+  padding:0!important;
+  border-radius:13px!important;
+  border:1px solid rgba(200,173,120,.36)!important;
+  background:rgba(17,34,43,.82)!important;
+  color:#bfe8e2!important;
+  font-size:22px!important;
+  line-height:1!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label,
-div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label{
-  flex:1 1 auto!important;
-  width:auto!important;
-  padding:0 13px!important;
-  opacity:1!important;
-}
-div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label:hover,
-div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label:hover{
-  background:rgba(121,201,193,.075)!important;
-  color:#e7f0eb!important;
+.st-key-workspace-trigger [data-testid="stButton"]>button:hover{
+  border-color:#79c9c1!important;
+  background:rgba(39,83,83,.88)!important;
   transform:translateY(-1px)!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label:has(input:checked),
-div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label:has(input:checked){
-  background:linear-gradient(110deg,rgba(82,164,154,.23),rgba(200,173,120,.13))!important;
-  border-color:rgba(121,201,193,.28)!important;
-  box-shadow:inset 0 0 0 1px rgba(121,201,193,.045),0 5px 18px rgba(0,0,0,.16)!important;
+@keyframes workspacePop{
+  from{opacity:0;transform:translate(-50%,-47%) scale(.965);filter:blur(5px)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
 }
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked):before{color:#c8ad78!important}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label p{
-  margin:0!important;
-  font:600 10px "DM Mono",Consolas,monospace!important;
-  letter-spacing:.015em!important;
-}
-div[data-testid="stRadio"]:has(input[type="radio"]) [data-baseweb="radio"]>div:first-child,
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radio"] svg{display:none!important}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:focus-within{
-  outline:1px solid rgba(121,201,193,.65)!important;
-  outline-offset:2px!important;
-}
-@media(max-width:1100px){
-  div[data-testid="stRadio"]:has(input[type="radio"]){left:50%!important;bottom:10px!important}
-  div[data-testid="stRadio"]:has(input[type="radio"]):hover,
-  div[data-testid="stRadio"]:has(input[type="radio"]):focus-within{width:calc(100vw - 28px)!important}
-  div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label,
-  div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label{padding:0 10px!important}
+@media(max-width:640px){
+  .st-key-workspace-menu{padding:18px 14px!important;width:calc(100vw - 24px)!important}
+  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:70px!important;font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  div[data-testid="stRadio"]:has(input[type="radio"]),
-  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{transition:none!important}
+  .st-key-workspace-menu,.st-key-workspace-menu [data-testid="stButton"]>button,
+  .st-key-workspace-trigger [data-testid="stButton"]>button{animation:none!important;transition:none!important}
 }
 </style>
 """, unsafe_allow_html=True)
@@ -708,8 +652,39 @@ with st.sidebar:
         st.markdown(f'<div class="material-index"><span class="material-symbol">{key}</span><span>{item["name"]}</span><span class="material-eg">{item["Eg0"]:.2f} eV</span></div>',unsafe_allow_html=True)
     st.markdown('<div class="sidebar-bottom"><span class="status-dot"></span>SIMULATION ENGINE READY<div class="sidebar-version">BUILD 02.12 · MATERIAL DATABASE</div></div>',unsafe_allow_html=True)
 
-st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
-page=st.radio("WORKSPACE",WORKSPACES,label_visibility="collapsed",key="workspace",horizontal=True)
+st.session_state.setdefault("workspace", "Overview")
+st.session_state.setdefault("workspace_menu_open", False)
+header_left, header_right = st.columns([1, 0.08], vertical_alignment="center")
+with header_left:
+    st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
+with header_right:
+    with st.container(key="workspace-trigger"):
+        if st.button("☰", key="workspace_menu_toggle", help="Open workspace navigation"):
+            st.session_state["workspace_menu_open"] = not st.session_state["workspace_menu_open"]
+
+if st.session_state["workspace_menu_open"]:
+    with st.container(key="workspace-menu"):
+        menu_title, menu_close = st.columns([1, 0.08], vertical_alignment="center")
+        with menu_title:
+            st.markdown('<div class="eyebrow">SEMI / NAVIGATION</div><h2 style="margin:4px 0 18px;color:#f1f7f5">Choose a workspace</h2>', unsafe_allow_html=True)
+        with menu_close:
+            if st.button("×", key="workspace_menu_close", help="Close navigation"):
+                st.session_state["workspace_menu_open"] = False
+                st.rerun()
+        workspace_icons = ["⌂", "◫", "◉", "◇", "∿", "◌", "◎", "▤"]
+        for row_start in (0, 4):
+            menu_cols = st.columns(4, gap="small")
+            for offset, menu_col in enumerate(menu_cols):
+                idx = row_start + offset
+                workspace_name = WORKSPACES[idx]
+                with menu_col:
+                    label = f'{workspace_icons[idx]}\\n{workspace_name}'
+                    if st.button(label, key=f"workspace_select_{idx}", use_container_width=True):
+                        st.session_state["workspace"] = workspace_name
+                        st.session_state["workspace_menu_open"] = False
+                        st.rerun()
+
+page = st.session_state["workspace"]
 
 def section(title,subtitle):
     st.markdown(f'<div class="workspace-head"><div class="eyebrow">SEMI / WORKSPACE — {page.upper()}</div><h1>{title}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
