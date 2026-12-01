@@ -280,8 +280,8 @@ def make_pdf(result, student, experiment, notes):
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-@font-face{font-family:'Anurati';src:url('./assets/Anurati-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 :root{--ink:#eaf2ff;--muted:#8ea3bd;--cyan:#55d9f5;--violet:#a78bfa;--line:rgba(139,174,215,.15)}
 html,body,[class*="css"]{font-family:'Manrope',sans-serif}
 .stApp{background:radial-gradient(ellipse at 10% 0%,rgba(29,100,160,.22),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(115,73,190,.17),transparent 30%),#07111f;color:var(--ink)}
@@ -294,8 +294,8 @@ section[data-testid="stSidebar"] *{color:#dce9f8}
 .hero:after{content:'';position:absolute;width:180px;height:180px;right:20%;bottom:-140px;border-radius:50%;background:rgba(160,119,255,.3);filter:blur(35px)}
 .eyebrow{font:500 11px 'DM Mono',monospace;letter-spacing:3px;color:#72dff8;text-transform:uppercase}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;letter-spacing:-2.5px;margin:9px 0 4px;color:#f5f9ff}
-.hero h1.hero-anurati{font-family:'Anurati',sans-serif;font-size:clamp(30px,4.7vw,58px);font-weight:400;letter-spacing:2px;line-height:1.55;text-transform:uppercase;color:#79c9c1;margin:12px 0 10px;}
-@media(max-width:640px){.hero h1.hero-anurati{font-size:clamp(23px,7vw,38px);letter-spacing:1px;line-height:1.65}}
+.hero h1.hero-anurati{font-family:'Space Grotesk','Manrope',sans-serif;font-size:clamp(30px,4.7vw,58px);font-weight:600;letter-spacing:-1.8px;line-height:1.12;text-transform:uppercase;color:#79c9c1;margin:12px 0 10px;}
+@media(max-width:640px){.hero h1.hero-anurati{font-size:clamp(23px,7vw,38px);letter-spacing:-.7px;line-height:1.18}}
 .hero p{color:#afc3db;font-size:15px;max-width:650px;margin:0}
 .hero-tag{display:inline-block;margin-top:20px;padding:7px 11px;border:1px solid rgba(116,220,248,.28);border-radius:30px;color:#aeeeff;font:11px 'DM Mono',monospace;background:rgba(53,168,205,.08)}
 .section-kicker{font:500 10px 'DM Mono',monospace;letter-spacing:2px;color:#69d8f2;text-transform:uppercase;margin:10px 0 6px}
