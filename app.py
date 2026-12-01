@@ -601,10 +601,10 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   background:linear-gradient(145deg,rgba(28,48,61,.88),rgba(15,29,44,.94))!important;
   color:#dce9f8!important;font:600 11px "DM Mono",Consolas,monospace!important;
   letter-spacing:.015em!important;line-height:1.25!important;
-  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease,color .28s ease!important;
+  transition:border-color .28s ease,background .28s ease,box-shadow .28s ease,color .28s ease!important;
 }
 .st-key-workspace-menu [data-testid="stButton"]>button:hover{
-  transform:translateY(-2px) scale(1.012)!important;border-color:rgba(121,201,193,.65)!important;
+  transform:none!important;border-color:rgba(121,201,193,.65)!important;
   background:linear-gradient(145deg,rgba(42,86,87,.7),rgba(27,44,62,.98))!important;
   box-shadow:0 8px 20px rgba(0,0,0,.2)!important;color:#f3ffff!important;
 }
@@ -619,15 +619,17 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   background:rgba(17,34,43,.88)!important;color:#bfe8e2!important;
   font-size:18px!important;line-height:1!important;
   box-shadow:0 6px 18px rgba(0,0,0,.18)!important;
-  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease!important;
+  transition:border-color .28s ease,background .28s ease,box-shadow .28s ease!important;
+  transform:none!important;
 }
-.st-key-workspace-trigger [data-testid="stButton"]>button:hover{
+.st-key-workspace-trigger [data-testid="stButton"]>button:hover,
+.st-key-workspace-trigger [data-testid="stButton"]>button:active{
   border-color:#79c9c1!important;background:rgba(39,83,83,.92)!important;
-  transform:translateY(-1px)!important;
+  transform:none!important;
 }
 @keyframes workspacePop{
-  from{opacity:0;transform:translate(-50%,-48%) scale(.975);filter:blur(3px)}
-  to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+  from{opacity:0;filter:blur(3px)}
+  to{opacity:1;filter:blur(0)}
 }
 @media(max-width:760px){
   .st-key-workspace-menu{width:calc(100vw - 24px)!important;padding:16px 14px!important;max-height:calc(100dvh - 24px)!important}
