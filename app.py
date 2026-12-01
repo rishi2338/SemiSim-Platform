@@ -611,6 +611,15 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
   color:#f3ffff!important;
 }
+.st-key-workspace-trigger{
+  position:fixed!important;
+  top:88px!important;
+  right:28px!important;
+  z-index:1000002!important;
+  width:48px!important;
+  min-width:48px!important;
+  margin:0!important;
+}
 .st-key-workspace-trigger [data-testid="stButton"]>button{
   min-width:44px!important;
   width:44px!important;
@@ -634,6 +643,7 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
 }
 @media(max-width:640px){
+  .st-key-workspace-trigger{top:76px!important;right:16px!important}
   .st-key-workspace-menu{padding:18px 14px!important;width:calc(100vw - 24px)!important}
   .st-key-workspace-menu [data-testid="stButton"]>button{min-height:70px!important;font-size:10px!important}
 }
