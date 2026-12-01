@@ -24,6 +24,13 @@ Open the local URL printed by Streamlit (usually http://localhost:8501).
 3. Select the repository, branch, and `app.py`.
 4. Deploy.
 
+## New interface experience
+
+- Classic Modern Scientific Laboratory visual system with responsive layouts, restrained ambient motion and technical typography.
+- Dedicated Energy Band Studio with material/temperature/doping controls, a Varshni-linked bandgap diagram and an animated conceptual electron/hole transport view.
+- Interactive 3D crystal lattice remains available in the Material Explorer and Crystal Model workspaces.
+- Three considered visual directions and the selected design rationale are documented in [DESIGN_DIRECTIONS.md](DESIGN_DIRECTIONS.md).
+
 ## Notes
 
 - `Voltage` is retained in the interface because it exists in the original project, but the original conductivity formula does not use it.
