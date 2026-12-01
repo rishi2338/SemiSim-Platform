@@ -16,7 +16,7 @@ MATERIALS = {
 K_B_EV = 8.617e-5
 Q = 1.6e-19
 
-st.set_page_config(page_title="SemiSim | Semiconductor Lab", page_icon="⚛️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="SemiSim | Semiconductor Lab", page_icon="⚛️", layout="wide", initial_sidebar_state="collapsed")
 
 def bandgap(material, temp_c):
     m = MATERIALS[material]
@@ -567,18 +567,18 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Remove Streamlit's sidebar expand/collapse chevron control (the >> strip). */
+/* Fully remove the left sidebar and its controls; workspace navigation stays in the main view. */
+section[data-testid="stSidebar"],
+[data-testid="stSidebar"],
+[data-testid="stSidebarNav"],
 [data-testid="stSidebarCollapseButton"],
-[data-testid="collapsedControl"],
-button[data-testid="stSidebarCollapseButton"],
-[data-testid="stSidebarCollapsedControl"]{
+[data-testid="collapsedControl"]{
   display:none!important;
   visibility:hidden!important;
   width:0!important;
   min-width:0!important;
-  height:0!important;
-  padding:0!important;
-  margin:0!important;
+  max-width:0!important;
+  flex:0 0 0!important;
   pointer-events:none!important;
 }
 
@@ -682,12 +682,6 @@ button[data-testid="stSidebarCollapseButton"],
 """, unsafe_allow_html=True)
 
 WORKSPACES = ["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"]
-
-with st.sidebar:
-    st.markdown('<div class="brand-lockup"><div class="brand-mark">S<span>.</span></div><div><div class="brand-name">SEMISIM</div><div class="brand-sub">SEMICONDUCTOR LAB</div></div></div><div class="sidebar-rule"></div><div class="side-label">MATERIAL LIBRARY</div>',unsafe_allow_html=True)
-    for key,item in MATERIALS.items():
-        st.markdown(f'<div class="material-index"><span class="material-symbol">{key}</span><span>{item["name"]}</span><span class="material-eg">{item["Eg0"]:.2f} eV</span></div>',unsafe_allow_html=True)
-    st.markdown('<div class="sidebar-bottom"><span class="status-dot"></span>SIMULATION ENGINE READY<div class="sidebar-version">BUILD 02.12 · MATERIAL DATABASE</div></div>',unsafe_allow_html=True)
 
 st.session_state.setdefault("workspace", "Overview")
 
