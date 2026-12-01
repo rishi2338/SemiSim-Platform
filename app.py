@@ -471,192 +471,196 @@ section[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(17,27,30
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-</style>
-<div class="hero">
-  <div class="eyebrow">Semiconductor physics · interactive laboratory</div>
-  <h1>SEMI<span style="color:#62dcf5">SIM</span></h1>
-  <p>Explore material properties, simulate charge transport and visualize semiconductor behaviour in an interactive digital lab.</p>
-  <div class="hero-tag">● LIVE SIMULATION ENVIRONMENT &nbsp; / &nbsp; PYTHON + STREAMLIT</div>
-</div>
-""",unsafe_allow_html=True)
+
+/* SEMISIM COMPLETE VISUAL SYSTEM */
+:root{--lab-bg:#0b1113;--lab-panel:rgba(17,28,30,.9);--lab-line:rgba(208,204,183,.15);--lab-text:#edf1ed;--lab-muted:#9aa8a4;--lab-teal:#79c9c1;--lab-brass:#c8ad78;--lab-mono:"DM Mono",Consolas,monospace}
+.stApp{color:var(--lab-text)!important;background:linear-gradient(180deg,rgba(7,13,15,.75),rgba(8,14,16,.9) 48%,rgba(8,14,16,.97)),url("https://images.unsplash.com/photo-151877066WORKSPACES = ["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"]
 
 with st.sidebar:
-    st.markdown("## ⚛️ SemiSim")
-    st.caption("SEMICONDUCTOR LAB / 01")
-    page=st.radio("WORKSPACE",["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"],label_visibility="visible")
-    st.divider()
-    st.markdown("**MATERIAL DATABASE**")
-    st.caption("05 semiconductor materials")
-    st.caption("Varshni · Carrier transport · Conductivity")
-    st.markdown("---")
-    st.caption("Educational model · v2.0")
+    st.markdown('<div class="brand-lockup"><div class="brand-mark">S<span>.</span></div><div><div class="brand-name">SEMISIM</div><div class="brand-sub">SEMICONDUCTOR LAB</div></div></div><div class="sidebar-rule"></div><div class="side-label">WORKSPACES</div>',unsafe_allow_html=True)
+    page=st.radio("WORKSPACE",WORKSPACES,label_visibility="collapsed",key="workspace")
+    st.markdown('<div class="sidebar-rule"></div><div class="side-label">MATERIAL LIBRARY</div>',unsafe_allow_html=True)
+    for key,item in MATERIALS.items():
+        st.markdown(f'<div class="material-index"><span class="material-symbol">{key}</span><span>{item["name"]}</span><span class="material-eg">{item["Eg0"]:.2f} eV</span></div>',unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-bottom"><span class="status-dot"></span>SIMULATION ENGINE READY<div class="sidebar-version">BUILD 02.12 · MATERIAL DATABASE</div></div>',unsafe_allow_html=True)
 
-def section(title, subtitle):
-    st.markdown(f'<div class="section-kicker">SEMI SIM / WORKSPACE</div><h2 style="letter-spacing:-1px;margin:0 0 4px">{title}</h2><p style="color:#8ea3bd;margin:0 0 22px">{subtitle}</p>',unsafe_allow_html=True)
+st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
+
+def section(title,subtitle):
+    st.markdown(f'<div class="workspace-head"><div class="eyebrow">SEMI / WORKSPACE — {page.upper()}</div><h1>{title}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
 
 def metric_card(label,value,foot):
     st.markdown(f'<div class="panel"><div class="metric-label">{label}</div><div class="metric-value">{value}</div><div class="metric-foot">{foot}</div></div>',unsafe_allow_html=True)
 
 if page=="Overview":
-    section("Semiconductor command center","A live overview of the material library and simulation capabilities.")
-    a,b,c=st.columns(3)
-    with a: metric_card("Material library","05","ELEMENTAL + COMPOUND")
-    with b: metric_card("Physics engine","3 MODELS","BANDGAP · CARRIERS · CONDUCTIVITY")
-    with c: metric_card("Visualization","3D + 2D","INTERACTIVE PLOTS")
-    st.write("")
-    preview_left, preview_right = st.columns([1.18, 0.82], gap="large")
-    with preview_left:
-        st.markdown('<div class="section-kicker">LIVE STRUCTURE / 3D VIEW</div>', unsafe_allow_html=True)
-        preview_material = st.selectbox("LATTICE MATERIAL", list(MATERIALS),
-            format_func=lambda k: f'{MATERIALS[k]["name"]} · {k}', key="overview_lattice")
-        st.plotly_chart(dashboard_crystal_figure(preview_material), use_container_width=True,
-            config={"displaylogo": False, "scrollZoom": True, "responsive": True})
-    with preview_right:
-        st.markdown('<div class="panel dashboard-focus"><div class="section-kicker">SIMULATION STATUS</div><h3>Material intelligence, in motion.</h3><p>Move from atomic structure to measurable electrical behaviour. Explore the lattice, then open a workspace to tune temperature, doping and illumination.</p><div class="focus-rule"></div><div class="focus-stat"><span>05</span><small>SEMICONDUCTOR MATERIALS</small></div><div class="focus-stat"><span>08</span><small>INTERACTIVE WORKSPACES</small></div><div class="focus-stat"><span>3D</span><small>ROTATE · ZOOM · INSPECT</small></div></div>', unsafe_allow_html=True)
-        st.markdown('<div class="panel dashboard-note"><div class="section-kicker">QUICK START</div><b>01 / Choose a material</b><p>Start in Material Explorer.</p><b>02 / Set experiment conditions</b><p>Use Simulation Lab to calculate the response.</p><b>03 / Inspect the physics</b><p>Open Energy Band Studio for band edges and carrier motion.</p></div>', unsafe_allow_html=True)
-    st.write("")
-    left,right=st.columns([1.25,1])
+    section("The semiconductor lab.","Explore material properties, carrier behaviour and electrical response in one scientific workspace.")
+    st.markdown('<div class="hero"><div class="eyebrow">MATERIAL SCIENCE / DIGITAL INSTRUMENTATION</div><h1>Understand the<br><span style="color:#79c9c1;font-style:italic">structure of matter.</span></h1><p>Move from crystal lattice to electrical behaviour. Select a material, define experimental conditions and inspect its response through interactive visualizations.</p><div class="hero-tag">05 MATERIALS &nbsp; / &nbsp; 08 WORKSPACES &nbsp; / &nbsp; 3D + ANALYTICS</div></div>',unsafe_allow_html=True)
+    c1,c2,c3,c4=st.columns(4)
+    with c1: metric_card("MATERIALS IN LIBRARY","05","ELEMENTAL + COMPOUND")
+    with c2: metric_card("BANDGAP MODEL","VARSHNI","TEMPERATURE DEPENDENT")
+    with c3: metric_card("CARRIER MODEL","n / p","INTRINSIC + DOPED")
+    with c4: metric_card("VISUALIZATION","3D / 2D","INTERACTIVE PLOTS")
+    left,right=st.columns([1.25,.85],gap="large")
     with left:
-        st.markdown('<div class="panel"><div class="section-kicker">LAB OVERVIEW</div><h3>From material to measurable behaviour</h3><p style="color:#9bb0c8">Change temperature, doping and illumination to explore how semiconductor properties respond. Every simulation result is calculated from the selected material parameters.</p></div>',unsafe_allow_html=True)
-        st.markdown("#### Explore the workspace")
-        st.markdown("- **Material Explorer** — compare physical and electrical properties.\n- **Simulation Lab** — calculate bandgap, carrier density and conductivity.\n- **3D Crystal Model** — rotate and inspect a schematic atomic lattice.\n- **Analytics** — explore temperature and doping response curves.\n- **Material Optimizer** — compare materials for device applications.")
+        st.markdown('<div class="section-kicker">01 / LIVE STRUCTURE PREVIEW</div>',unsafe_allow_html=True)
+        preview_material=st.selectbox("LATTICE MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} · {k}',key="overview_lattice")
+        st.plotly_chart(dashboard_crystal_figure(preview_material),use_container_width=True,config={"displaylogo":False,"scrollZoom":True,"responsive":True})
+        st.caption("Schematic two-species lattice for interactive teaching and inspection.")
     with right:
-        st.markdown("#### Material quick view")
-        for key,m in MATERIALS.items():
-            st.markdown(f'<div class="panel" style="padding:11px 15px;margin-bottom:9px"><span style="color:#6edcf5;font-weight:800">{key}</span> &nbsp; <b>{m["name"]}</b><span style="float:right;color:#9bb0c8;font:11px DM Mono">{m["Eg0"]:.2f} eV</span><div style="font-size:11px;color:#8098b3">{m["crystal"]} · {m["type"]}</div></div>',unsafe_allow_html=True)
+        st.markdown('<div class="section-kicker">02 / LABORATORY WORKFLOW</div>',unsafe_allow_html=True)
+        st.markdown('<div class="panel"><b>01 — Select a material</b><p>Compare bandgap, mobility, affinity and crystal family.</p><hr><b>02 — Configure conditions</b><p>Adjust temperature, doping and illumination.</p><hr><b>03 — Read the response</b><p>Inspect carrier concentration, conductivity and energy bands.</p></div>',unsafe_allow_html=True)
+        st.markdown('<div class="panel dashboard-note"><div class="section-kicker">ENVIRONMENT STATUS</div><h3>Simulation engine ready.</h3><p>All five material profiles are available for exploration.</p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="section-kicker">03 / MATERIAL CATALOGUE</div>',unsafe_allow_html=True)
+    cols=st.columns(len(MATERIALS))
+    for (key,item),col in zip(MATERIALS.items(),cols):
+        with col: st.markdown(f'<div class="panel"><div style="font:22px Georgia;color:#79c9c1">{key}</div><b>{item["name"]}</b><p style="font-size:10px;color:#8c9a95">{item["crystal"]}</p><div style="font:18px var(--lab-mono);color:#c8ad78">{item["Eg0"]:.2f} eV</div></div>',unsafe_allow_html=True)
 
 elif page=="Material Explorer":
-    section("Material explorer","Select a semiconductor to inspect its physical properties and common applications.")
-    chosen=st.selectbox("SELECT MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]}  ·  {k}')
+    section("Material explorer.","Inspect the physical constants and application profile of each semiconductor.")
+    chosen=st.selectbox("SELECT MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} · {k}',key="explorer_material")
     m=MATERIALS[chosen]
-    st.markdown(f'<div class="panel"><div class="section-kicker">{m["type"]} / {m["crystal"]}</div><h1 style="font-size:38px;margin:0">{m["name"]} <span style="color:#61d9f5">{m["formula"]}</span></h1><p style="color:#91a9c4">Semiconductor material profile</p></div>',unsafe_allow_html=True)
-    st.write("")
-    c1,c2,c3,c4=st.columns(4)
-    c1.metric("Bandgap at 0 K",f'{m["Eg0"]:.2f} eV')
-    c2.metric("Electron mobility",f'{m["mu_n"]:,} cm²/V·s')
-    c3.metric("Hole mobility",f'{m["mu_p"]:,} cm²/V·s')
-    c4.metric("Electron affinity",f'{m["affinity"]:.2f} eV')
-    c5,c6,c7,c8=st.columns(4)
-    c5.metric("Density",f'{m["density"]:.2f} g/cm³')
-    c6.metric("Effective Nc",f'{m["Nc"]:.2e}')
-    c7.metric("Effective Nv",f'{m["Nv"]:.2e}')
-    c8.metric("Crystal structure",m["crystal"])
-    st.markdown("#### Typical applications")
-    st.write("  ·  ".join(m["applications"]))
-    st.plotly_chart(crystal_figure(chosen),use_container_width=True,config={"displaylogo":False,"scrollZoom":True})
+    st.markdown(f'<div class="hero"><div class="eyebrow">{m["type"].upper()} / {m["crystal"].upper()}</div><h1>{m["name"]} <span style="color:#79c9c1">{m["formula"]}</span></h1><p>Semiconductor material profile · Reference parameters</p><div class="hero-tag">REFERENCE BANDGAP / {m["Eg0"]:.2f} eV</div></div>',unsafe_allow_html=True)
+    cols=st.columns(4)
+    metrics=[("ELECTRON MOBILITY",f'{m["mu_n"]:,}',"cm² / V·s"),("HOLE MOBILITY",f'{m["mu_p"]:,}',"cm² / V·s"),("ELECTRON AFFINITY",f'{m["affinity"]:.2f}',"eV"),("MATERIAL DENSITY",f'{m["density"]:.2f}',"g / cm³")]
+    for col,(label,value,unit) in zip(cols,metrics):
+        with col: metric_card(label,value,unit)
+    left,right=st.columns([1.2,.8],gap="large")
+    with left:
+        st.markdown('<div class="section-kicker">01 / INTERACTIVE LATTICE</div>',unsafe_allow_html=True)
+        st.plotly_chart(crystal_figure(chosen),use_container_width=True,config={"displaylogo":False,"scrollZoom":True})
+        st.caption("Illustrative two-species teaching model, not an atomically exact crystallographic refinement.")
+    with right:
+        st.markdown('<div class="section-kicker">02 / ELECTRONIC PARAMETERS</div>',unsafe_allow_html=True)
+        st.dataframe(pd.DataFrame([{"Parameter":"Bandgap at 0 K","Value":f'{m["Eg0"]:.3f} eV'},{"Parameter":"Effective density Nc","Value":f'{m["Nc"]:.3e} cm⁻³'},{"Parameter":"Effective density Nv","Value":f'{m["Nv"]:.3e} cm⁻³'},{"Parameter":"Crystal family","Value":m["crystal"]},{"Parameter":"Material class","Value":m["type"]}]),hide_index=True,use_container_width=True)
+        st.markdown('<div class="section-kicker">03 / TYPICAL APPLICATIONS</div>',unsafe_allow_html=True)
+        for app in m["applications"]: st.markdown(f'<div class="panel" style="padding:10px 14px;margin:6px 0">{app}</div>',unsafe_allow_html=True)
 
 elif page=="Simulation Lab":
-    section("Simulation lab","Adjust the experimental conditions and observe calculated semiconductor responses.")
-    with st.container(border=True):
-        col1,col2=st.columns([1,1.2])
-        with col1:
-            material=st.selectbox("SEMICONDUCTOR",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} ({k})',key="lab_material")
-            temp=st.slider("Temperature (°C)",-20,150,25,1)
-            doping=st.slider("Doping concentration · log₁₀ cm⁻³",13.0,19.0,15.0,.1)
-            light=st.slider("Relative illumination",0.0,100.0,0.0,1.0)
-            voltage=st.slider("Voltage (V)",0.0,5.0,.5,.1)
-            st.caption("Voltage is displayed for experimental context; the original conductivity equation does not use voltage.")
-        with col2:
-            m=MATERIALS[material]; eg=bandgap(material,temp); ni=intrinsic_carrier(material,temp); cond=conductivity(material,temp,doping,light)
-            st.markdown("#### Computed output")
-            k1,k2=st.columns(2)
-            k1.metric("Bandgap · Eg",f"{eg:.4f} eV")
-            k2.metric("Intrinsic carriers · ni",f"{ni:.3e} cm⁻³")
-            k3,k4=st.columns(2)
-            k3.metric("Conductivity · σ",f'{cond["sigma"]:.3e} S/cm')
-            k4.metric("Carrier regime",cond["type"])
-            st.markdown(f'<div class="panel"><div class="metric-label">CHARGE CARRIER DENSITY</div><div style="display:flex;justify-content:space-between;margin-top:12px"><span style="color:#62d9f5">Electrons (n)</span><b>{cond["n"]:.3e} cm⁻³</b></div><div style="height:7px;border-radius:8px;background:linear-gradient(90deg,#53d5f2 0%,#53d5f2 65%,#293a50 65%);margin:9px 0 13px"></div><div style="display:flex;justify-content:space-between"><span style="color:#b69aff">Holes (p)</span><b>{cond["p"]:.3e} cm⁻³</b></div></div>',unsafe_allow_html=True)
-    result={"material":material,"name":MATERIALS[material]["name"],"formula":MATERIALS[material]["formula"],"temperature":temp,"doping":doping,"light":light,"voltage":voltage,"Eg":eg,"ni":ni,**cond}
+    section("Simulation workspace.","Set experimental conditions and inspect the calculated electrical response.")
+    controls,output=st.columns([.78,1.22],gap="large")
+    with controls:
+        st.markdown('<div class="section-kicker">01 / EXPERIMENT SETUP</div>',unsafe_allow_html=True)
+        material=st.selectbox("SEMICONDUCTOR",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} ({k})',key="lab_material")
+        temp=st.slider("Temperature (°C)",-20,150,25,1)
+        doping=st.slider("Doping concentration · log₁₀ cm⁻³",13.0,19.0,15.0,.1)
+        light=st.slider("Relative illumination",0.0,100.0,0.0,1.0)
+        voltage=st.slider("Voltage (V)",0.0,5.0,.5,.1)
+        st.caption("Voltage is displayed for context; the current conductivity equation does not use voltage.")
+    m=MATERIALS[material];eg=bandgap(material,temp);ni=intrinsic_carrier(material,temp);cond=conductivity(material,temp,doping,light)
+    result={"material":material,"name":m["name"],"formula":m["formula"],"temperature":temp,"doping":doping,"light":light,"voltage":voltage,"Eg":eg,"ni":ni,**cond}
     st.session_state["last_result"]=result
-    st.markdown("#### Bandgap response at selected temperature")
-    t_range=list(range(-20,151,5))
-    fig=go.Figure(go.Scatter(x=t_range,y=[bandgap(material,t) for t in t_range],mode="lines",name="Bandgap",
-        line=dict(color="#5bdcf5",width=3),fill="tozeroy",fillcolor="rgba(76,199,235,.10)"))
-    fig.add_vline(x=temp,line_dash="dot",line_color="#b49aff",annotation_text="Selected temperature")
-    fig.update_layout(title="Varshni bandgap model",xaxis_title="Temperature (°C)",yaxis_title="Bandgap (eV)")
-    st.plotly_chart(chart_layout(fig),use_container_width=True,config={"displaylogo":False})
+    with output:
+        st.markdown('<div class="section-kicker">02 / CALCULATED RESPONSE</div>',unsafe_allow_html=True)
+        a,b=st.columns(2)
+        with a: metric_card("BANDGAP · Eg",f"{eg:.4f}","eV")
+        with b: metric_card("INTRINSIC CARRIERS · ni",f"{ni:.3e}","cm⁻³")
+        c,d=st.columns(2)
+        with c: metric_card("CONDUCTIVITY · σ",f'{cond["sigma"]:.3e}',"S / cm")
+        with d: metric_card("CARRIER REGIME",cond["type"].upper(),"CALCULATED")
+        st.markdown(f'<div class="panel"><div class="section-kicker">CHARGE CARRIER DENSITY</div><p style="color:#8ddbe0">ELECTRONS / n <b style="float:right;color:#edf1ed">{cond["n"]:.3e} cm⁻³</b></p><p style="color:#c8ad78">HOLES / p <b style="float:right;color:#edf1ed">{cond["p"]:.3e} cm⁻³</b></p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="section-kicker">03 / TEMPERATURE RESPONSE · VARSHNI MODEL</div>',unsafe_allow_html=True)
+    ts=list(range(-20,151,5));fig=go.Figure(go.Scatter(x=ts,y=[bandgap(material,t) for t in ts],mode="lines",name="Bandgap",line=dict(color="#79c9c1",width=3),fill="tozeroy",fillcolor="rgba(121,201,193,.10)"))
+    fig.add_vline(x=temp,line_dash="dot",line_color="#c8ad78",annotation_text="Selected temperature")
+    fig.update_layout(title=f"{m['name']} · bandgap across temperature",xaxis_title="Temperature (°C)",yaxis_title="Bandgap (eV)")
+    st.plotly_chart(chart_layout(fig,390),use_container_width=True,config={"displaylogo":False})
 
 elif page=="3D Crystal Model":
-    section("3D crystal laboratory","Explore an interactive schematic unit cell. Drag to rotate, scroll to zoom and hover over atoms.")
+    section("Crystal structure studio.","Rotate, inspect and compare a schematic atomic lattice in an interactive 3D environment.")
     material=st.selectbox("SELECT MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} · {MATERIALS[k]["crystal"]}',key="crystal_material")
     m=MATERIALS[material]
-    st.markdown(f'<div class="panel"><div class="section-kicker">INTERACTIVE ATOMIC LATTICE</div><h2 style="margin:0">{m["name"]} <span style="color:#62d9f5">{m["formula"]}</span></h2><p style="color:#91a9c4;margin:3px 0">Structure family: {m["crystal"]} · Two-species schematic view</p></div>',unsafe_allow_html=True)
-    st.plotly_chart(crystal_figure(material),use_container_width=True,config={"displaylogo":False,"scrollZoom":True,"responsive":True})
-    a,b=st.columns(2)
-    with a: metric_card("Crystal family",m["crystal"],"MATERIAL DATABASE VALUE")
-    with b: metric_card("Lattice view","INTERACTIVE 3D","ROTATE · PAN · ZOOM")
-    st.info("The 3D lattice is an illustrative two-species teaching model, not an exact crystallographic unit cell or bond-length model. Use a crystallography dataset for atomically precise structures.")
-
+    left,right=st.columns([1.3,.7],gap="large")
+    with left:
+        st.markdown('<div class="section-kicker">01 / THREE-DIMENSIONAL LATTICE</div>',unsafe_allow_html=True)
+        st.plotly_chart(crystal_figure(material),use_container_width=True,config={"displaylogo":False,"scrollZoom":True,"responsive":True})
+    with right:
+        st.markdown(f'<div class="panel"><div class="section-kicker">SELECTED MATERIAL</div><div style="font:54px Georgia;color:#79c9c1;margin-top:20px">{m["formula"]}</div><h3>{m["name"]}</h3><hr><p>CRYSTAL FAMILY<br><b>{m["crystal"]}</b></p><p>MATERIAL CLASS<br><b>{m["type"]}</b></p><p>REFERENCE Eg<br><b>{m["Eg0"]:.2f} eV</b></p></div>',unsafe_allow_html=True)
+        st.info("Illustrative two-species teaching lattice; not an exact crystallographic unit cell or bond-length model.")
+    st.markdown('<div class="section-kicker">02 / INSPECTION GUIDE</div>',unsafe_allow_html=True)
+    x,y,z=st.columns(3)
+    with x: st.markdown('<div class="panel"><b>ROTATE</b><p>Drag within the plot to inspect different angles.</p></div>',unsafe_allow_html=True)
+    with y: st.markdown('<div class="panel"><b>ZOOM</b><p>Scroll to move closer to or farther from the structure.</p></div>',unsafe_allow_html=True)
+    with z: st.markdown('<div class="panel"><b>INSPECT</b><p>Hover over atoms to inspect schematic coordinates.</p></div>',unsafe_allow_html=True)
 
 elif page=="Energy Band Studio":
-    section("Energy band studio","Explore the bandgap, Fermi-level position and conceptual carrier motion as experimental conditions change.")
-    left,right=st.columns([0.78,1.22],gap="large")
+    section("Energy band studio.","Explore the calculated bandgap alongside conceptual band-edge and carrier-motion visualizations.")
+    left,right=st.columns([.72,1.28],gap="large")
     with left:
+        st.markdown('<div class="section-kicker">01 / EXPERIMENT CONDITIONS</div>',unsafe_allow_html=True)
         material=st.selectbox("MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} · {k}',key="band_material")
         temp=st.slider("TEMPERATURE (°C)",-20,150,25,1,key="band_temp")
         doping=st.slider("DOPING · log₁₀ cm⁻³",13.0,19.0,15.0,.1,key="band_doping")
         light=st.slider("ILLUMINATION",0.0,100.0,20.0,1.0,key="band_light")
-        eg=bandgap(material,temp)
-        ni=intrinsic_carrier(material,temp)
-        st.metric("Calculated bandgap",f"{eg:.4f} eV")
-        st.metric("Intrinsic carrier concentration",f"{ni:.3e} cm⁻³")
-        st.caption("Band edges use the selected material's Varshni bandgap. The Fermi-level offset and carrier animation are conceptual teaching visuals, not a self-consistent quantum or drift-diffusion solution.")
+        eg=bandgap(material,temp);ni=intrinsic_carrier(material,temp)
+        metric_card("CALCULATED BANDGAP",f"{eg:.4f}","eV")
+        metric_card("INTRINSIC CARRIERS",f"{ni:.3e}","cm⁻³")
     with right:
+        st.markdown('<div class="section-kicker">02 / BAND-EDGE VISUALIZATION</div>',unsafe_allow_html=True)
         st.plotly_chart(energy_band_figure(material,temp,doping),use_container_width=True,config={"displaylogo":False,"responsive":True})
-    st.markdown("#### Animated charge transport")
-    st.plotly_chart(carrier_motion_figure(material,temp,doping,light),use_container_width=True,
-                    config={"displaylogo":False,"responsive":True})
-    st.caption("Use the Play control to animate electron and hole motion through the schematic lattice. Temperature changes the calculated bandgap; doping and illumination adjust the illustrative carrier motion.")
+    st.caption("Band edges use the selected material's Varshni bandgap. Fermi-level offset and carrier animation are conceptual teaching visuals, not a self-consistent quantum or drift-diffusion solution.")
+    st.markdown('<div class="section-kicker">03 / CARRIER MOTION</div>',unsafe_allow_html=True)
+    st.plotly_chart(carrier_motion_figure(material,temp,doping,light),use_container_width=True,config={"displaylogo":False,"responsive":True})
 
 elif page=="Analytics":
-    section("Analytics studio","Interactive response curves for temperature, doping and material comparison.")
-    mat=st.selectbox("FOCUS MATERIAL",list(MATERIALS),format_func=lambda k:MATERIALS[k]["name"],key="analytics_material")
+    section("Analytics laboratory.","Compare material response curves across temperature, doping and bandgap conditions.")
+    mat=st.selectbox("HIGHLIGHT MATERIAL",list(MATERIALS),format_func=lambda k:MATERIALS[k]["name"],key="analytics_material")
     temps=list(range(-20,151,5))
+    st.markdown('<div class="section-kicker">01 / CONDUCTIVITY RESPONSE · LOG SCALE</div>',unsafe_allow_html=True)
     fig=go.Figure()
     for key in MATERIALS:
         vals=[conductivity(key,t,15)["sigma"] for t in temps]
-        fig.add_trace(go.Scatter(x=temps,y=vals,mode="lines",name=key,line=dict(width=2.5 if key==mat else 1.3)))
-    fig.update_layout(title="Conductivity vs temperature · all materials",xaxis_title="Temperature (°C)",yaxis_title="Conductivity (S/cm)",yaxis_type="log",legend_title="Material")
-    st.plotly_chart(chart_layout(fig,420),use_container_width=True,config={"displaylogo":False})
-    dops=[13+i*.25 for i in range(25)]
-    fig2=go.Figure()
-    for key in MATERIALS:
-        vals=[conductivity(key,25,d)["n"] for d in dops]
-        fig2.add_trace(go.Scatter(x=dops,y=vals,mode="lines",name=key,line=dict(width=2.5 if key==mat else 1.3)))
-    fig2.update_layout(title="Electron concentration vs doping",xaxis_title="Doping · log₁₀ cm⁻³",yaxis_title="Electron concentration (cm⁻³)",yaxis_type="log")
-    st.plotly_chart(chart_layout(fig2,420),use_container_width=True,config={"displaylogo":False})
-    egfig=go.Figure()
-    for key in MATERIALS:
-        egfig.add_trace(go.Scatter(x=temps,y=[bandgap(key,t) for t in temps],mode="lines",name=key))
-    egfig.update_layout(title="Bandgap vs temperature · Varshni model",xaxis_title="Temperature (°C)",yaxis_title="Bandgap (eV)")
-    st.plotly_chart(chart_layout(egfig,380),use_container_width=True,config={"displaylogo":False})
+        fig.add_trace(go.Scatter(x=temps,y=vals,mode="lines",name=key,line=dict(width=3 if key==mat else 1.3),opacity=1 if key==mat else .5))
+    fig.update_layout(title="Conductivity vs temperature · all materials",xaxis_title="Temperature (°C)",yaxis_title="Conductivity (S/cm)",yaxis_type="log")
+    st.plotly_chart(chart_layout(fig,390),use_container_width=True,config={"displaylogo":False})
+    a,b=st.columns(2,gap="large")
+    with a:
+        st.markdown('<div class="section-kicker">02 / CARRIER CONCENTRATION</div>',unsafe_allow_html=True)
+        dops=[13+i*.25 for i in range(25)];fig2=go.Figure()
+        for key in MATERIALS:
+            vals=[conductivity(key,25,d)["n"] for d in dops]
+            fig2.add_trace(go.Scatter(x=dops,y=vals,mode="lines",name=key,line=dict(width=2.5 if key==mat else 1.2),opacity=1 if key==mat else .5))
+        fig2.update_layout(title="Electron concentration vs doping",xaxis_title="Doping · log₁₀ cm⁻³",yaxis_title="Electron concentration (cm⁻³)",yaxis_type="log")
+        st.plotly_chart(chart_layout(fig2,360),use_container_width=True,config={"displaylogo":False})
+    with b:
+        st.markdown('<div class="section-kicker">03 / BANDGAP RESPONSE</div>',unsafe_allow_html=True)
+        egfig=go.Figure()
+        for key in MATERIALS:
+            egfig.add_trace(go.Scatter(x=temps,y=[bandgap(key,t) for t in temps],mode="lines",name=key,line=dict(width=2.5 if key==mat else 1.2),opacity=1 if key==mat else .5))
+        egfig.update_layout(title="Bandgap vs temperature · Varshni model",xaxis_title="Temperature (°C)",yaxis_title="Bandgap (eV)")
+        st.plotly_chart(chart_layout(egfig,360),use_container_width=True,config={"displaylogo":False})
 
 elif page=="Material Optimizer":
-    section("Material optimizer","Compare a heuristic material ranking for a target semiconductor application.")
-    application=st.selectbox("TARGET APPLICATION",["Solar Cells","LEDs","Photodetectors","Power Electronics","High-Frequency Devices"])
-    ranking=optimization_scores(application)
-    fig=go.Figure(go.Bar(x=ranking["Suitability (%)"],y=ranking["Material"],orientation="h",
-        marker=dict(color=ranking["Suitability (%)"],colorscale=[[0,"#435c80"],[1,"#57d8f4"]],line=dict(width=0)),
-        text=ranking["Suitability (%)"].astype(str)+"%",textposition="outside"))
+    section("Material selection studio.","Compare the current heuristic material ranking for a target semiconductor application.")
+    left,right=st.columns([.7,1.3],gap="large")
+    with left:
+        st.markdown('<div class="section-kicker">01 / TARGET APPLICATION</div>',unsafe_allow_html=True)
+        application=st.selectbox("APPLICATION",["Solar Cells","LEDs","Photodetectors","Power Electronics","High-Frequency Devices"])
+        st.caption("The current ranking is a weighted heuristic comparison, not an experimentally validated device-performance prediction.")
+    ranking=optimization_scores(application);best=ranking.iloc[0]
+    with right:
+        st.markdown(f'<div class="panel"><div class="section-kicker">TOP RANKED / {application.upper()}</div><div style="font:30px Georgia;margin:10px 0">{best["Material"]}</div><div style="font:20px var(--lab-mono);color:#79c9c1">{best["Suitability (%)"]}% <span style="font:9px var(--lab-mono);color:#8c9a95">HEURISTIC SCORE</span></div></div>',unsafe_allow_html=True)
+    fig=go.Figure(go.Bar(x=ranking["Suitability (%)"],y=ranking["Material"],orientation="h",marker=dict(color=ranking["Suitability (%)"],colorscale=[[0,"#35585a"],[1,"#78c8c0"]],line=dict(width=0)),text=ranking["Suitability (%)"].astype(str)+"%",textposition="outside"))
     fig.update_layout(title=f"Relative material score · {application}",xaxis_title="Heuristic score (%)",yaxis_title="",yaxis=dict(autorange="reversed"),xaxis=dict(range=[0,115]))
-    st.plotly_chart(chart_layout(fig,380),use_container_width=True,config={"displaylogo":False})
+    st.plotly_chart(chart_layout(fig,360),use_container_width=True,config={"displaylogo":False})
+    st.markdown('<div class="section-kicker">02 / RANKED COMPARISON</div>',unsafe_allow_html=True)
     st.dataframe(ranking,hide_index=True,use_container_width=True)
-    st.caption("Scores are heuristic comparisons based on the original platform's weighting approach. They are not experimentally validated device-performance predictions.")
 
 elif page=="Lab Report":
-    section("Experiment report","Generate a downloadable PDF from your latest simulation.")
+    section("Experiment report.","Create a concise PDF record of the most recent simulation run.")
     last=st.session_state.get("last_result")
     if last:
-        st.markdown(f'**Latest run:** {last["name"]} · {last["temperature"]} °C · {last["type"]}')
-        student=st.text_input("Student name")
-        experiment=st.text_input("Experiment title",value="Semiconductor Bandgap and Conductivity Simulation")
-        notes=st.text_area("Observations / notes")
-        pdf=make_pdf(last,student,experiment,notes)
-        if pdf: st.download_button("Download experiment report · PDF",pdf,file_name="SemiSim_Experiment_Report.pdf",mime="application/pdf")
-        else: st.warning("Install reportlab to enable PDF export.")
+        left,right=st.columns([1,1],gap="large")
+        with left:
+            st.markdown('<div class="section-kicker">01 / LATEST SIMULATION</div>',unsafe_allow_html=True)
+            st.markdown(f'<div class="panel"><div class="eyebrow">{last["material"]} / {last["formula"]}</div><h2>{last["name"]}</h2><p>BANDGAP <b style="float:right">{last["Eg"]:.4f} eV</b></p><hr><p>CONDUCTIVITY <b style="float:right">{last["sigma"]:.3e} S/cm</b></p><hr><p>TEMPERATURE <b style="float:right">{last["temperature"]} °C</b></p><hr><p>CARRIER REGIME <b style="float:right">{last["type"]}</b></p></div>',unsafe_allow_html=True)
+        with right:
+            st.markdown('<div class="section-kicker">02 / REPORT DETAILS</div>',unsafe_allow_html=True)
+            student=st.text_input("STUDENT NAME")
+            experiment=st.text_input("EXPERIMENT TITLE",value="Semiconductor Bandgap and Conductivity Simulation")
+            notes=st.text_area("OBSERVATIONS / NOTES",height=150)
+            pdf=make_pdf(last,student,experiment,notes)
+            if pdf: st.download_button("Download experiment report · PDF",pdf,file_name="SemiSim_Experiment_Report.pdf",mime="application/pdf",use_container_width=True)
+            else: st.warning("Install reportlab to enable PDF export.")
     else:
-        st.info("Run a simulation in the Simulation Lab first. Your latest result will appear here.")
-    st.markdown("#### Report preview")
-    if last: st.json({k:last[k] for k in ["formula","temperature","doping","Eg","ni","sigma","type"]})
+        st.markdown('<div class="panel" style="padding:45px;text-align:center"><div class="eyebrow">NO EXPERIMENT RECORDED</div><h2>Run your first simulation.</h2><p>Run a calculation in the Simulation Lab. The latest result will appear here for PDF export.</p></div>',unsafe_allow_html=True)
 
-st.markdown('<div style="margin-top:38px;padding:16px 0;border-top:1px solid rgba(139,174,215,.15);display:flex;justify-content:space-between;color:#7087a2;font:10px DM Mono;letter-spacing:1px"><span>SEMISIM / SEMICONDUCTOR DIGITAL LAB</span><span>PYTHON · STREAMLIT · PLOTLY</span></div>',unsafe_allow_html=True)
+st.markdown('<div style="margin-top:42px;padding:16px 0 4px;border-top:1px solid rgba(208,204,183,.15);display:flex;justify-content:space-between;color:#71817b;font:9px var(--lab-mono);letter-spacing:1px"><span><b style="color:#b6c6bd;letter-spacing:2px">SEMISIM</b> / SEMICONDUCTOR DIGITAL LABORATORY</span><span>SCIENTIFIC VISUALIZATION · PYTHON · STREAMLIT</span></div>',unsafe_allow_html=True)
