@@ -356,9 +356,11 @@ html,body,[class*="css"]{font-family:var(--font-ui)}
 .stApp{
   color:var(--text);
   background:
-    radial-gradient(ellipse at 12% 0%,rgba(20,184,166,.10),transparent 36%),
-    radial-gradient(ellipse at 92% 8%,rgba(201,162,39,.055),transparent 30%),
+    linear-gradient(180deg,rgba(9,15,17,.82) 0%,rgba(9,15,17,.91) 48%,rgba(9,15,17,.96) 100%),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2400&q=85") center center / 108% auto fixed,
     var(--bg);
+  background-attachment:scroll,fixed,scroll;
+  animation:semisim-photo-drift 52s ease-in-out infinite alternate;
 }
 [data-testid="stHeader"]{background:rgba(17,20,22,.82);backdrop-filter:blur(14px)}
 .block-container{max-width:1500px;padding-top:1.35rem;padding-bottom:3rem}
@@ -433,6 +435,29 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"]{font-family:var(--font
 hr{border-color:var(--hairline-strong)}
 .num,.metric-value{font-family:var(--font-data);font-variant-numeric:tabular-nums}
 @keyframes semisim-chart-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes semisim-photo-drift{
+  0%{background-position:center,50% 50%,center}
+  100%{background-position:center,54% 46%,center}
+}
+/* Keep the photographic lab scene atmospheric, never brighter than the UI. */
+.stApp:before{
+  opacity:.20;
+  background-image:
+    linear-gradient(rgba(112,196,194,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(112,196,194,.045) 1px,transparent 1px);
+  background-size:58px 58px;
+}
+[data-testid="stHeader"]{background:rgba(11,17,19,.72);backdrop-filter:blur(16px)}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(17,27,30,.97),rgba(11,18,21,.98))}
+.panel,div[data-testid="stMetric"],.stTabs [data-baseweb="tab-list"]{
+  backdrop-filter:blur(12px);
+}
+@media(max-width:800px){
+  .stApp{background-size:auto,cover,auto;background-position:center,center,center}
+}
+@media(prefers-reduced-motion:reduce){
+  .stApp{animation:none!important}
+}
 @keyframes semisim-panel-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .panel,.dashboard-focus,.dashboard-note{animation:semisim-panel-in var(--dur-page) var(--ease-out) both}
 :focus-visible{outline:none;box-shadow:0 0 0 1px var(--teal)!important}
