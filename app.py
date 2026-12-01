@@ -95,6 +95,73 @@ def crystal_figure(material):
                    aspectmode="cube",camera=dict(eye=dict(x=1.65,y=1.55,z=1.35))))
     return fig
 
+
+def energy_band_figure(material, temp_c, doping_log10):
+    """Illustrative band-edge diagram tied to the selected material's Varshni Eg."""
+    eg = bandgap(material, temp_c)
+    ef = max(-0.38, min(0.38, (doping_log10 - 15.0) * 0.075))
+    ec, ev = eg / 2, -eg / 2
+    fig = go.Figure()
+    fig.add_shape(type="rect", x0=0.6, x1=9.4, y0=ec, y1=ec+0.20,
+                  fillcolor="rgba(93,211,235,.18)", line=dict(color="#65D7E8", width=1.4))
+    fig.add_shape(type="rect", x0=0.6, x1=9.4, y0=ev-0.20, y1=ev,
+                  fillcolor="rgba(190,164,127,.20)", line=dict(color="#C5A77B", width=1.4))
+    fig.add_hline(y=ef, line_dash="dash", line_color="#D8B77A", line_width=2,
+                  annotation_text="Fermi level (illustrative)", annotation_position="top left")
+    fig.add_annotation(x=8.7, y=(ec+ev)/2, text=f"Eg = {eg:.3f} eV", showarrow=True,
+                       arrowhead=2, ax=0, ay=0, font=dict(color="#E6D6B7", size=13))
+    fig.add_annotation(x=0.8, y=ec+0.10, text="CONDUCTION BAND", showarrow=False,
+                       xanchor="left", font=dict(color="#8FE6F1", size=11))
+    fig.add_annotation(x=0.8, y=ev-0.10, text="VALENCE BAND", showarrow=False,
+                       xanchor="left", font=dict(color="#D6BC97", size=11))
+    fig.update_layout(title="Energy-band structure · schematic", xaxis=dict(visible=False,range=[0,10]),
+                      yaxis_title="Energy (eV)", showlegend=False, height=390)
+    return chart_layout(fig,390)
+
+
+def carrier_motion_figure(material, temp_c, doping_log10, light):
+    """Animated conceptual carrier motion; not a drift-diffusion solver."""
+    eg = bandgap(material, temp_c)
+    base_x = [i for i in range(11)]
+    base_y = [0.35,0.55,0.32,0.58,0.38,0.60,0.34,0.55,0.36,0.58,0.4]
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=base_x, y=base_y, mode="markers",
+        marker=dict(size=13,color="#B9A17C",symbol="circle",line=dict(color="#F0DFC0",width=1)),
+        name="Lattice sites",hoverinfo="skip"))
+    ex = [0.5+i*0.9 for i in range(9)]
+    ey = [1.65+0.10*math.sin(i) for i in range(9)]
+    hx = [0.8+i*1.0 for i in range(8)]
+    hy = [-0.35+0.08*math.cos(i) for i in range(8)]
+    fig.add_trace(go.Scatter(x=ex,y=ey,mode="markers",name="Electrons",
+        marker=dict(size=10,color="#66D9EB",line=dict(color="#E8FBFF",width=1)),
+        hovertemplate="Electron<extra></extra>"))
+    fig.add_trace(go.Scatter(x=hx,y=hy,mode="markers",name="Holes",
+        marker=dict(size=10,color="#D8B77A",symbol="circle-open",line=dict(width=2)),
+        hovertemplate="Hole<extra></extra>"))
+    frames=[]
+    speed=0.10 + min(light,100)/450 + max(0,doping_log10-15)*0.025
+    for step in range(24):
+        phase=step*speed
+        nx=[((x+phase*1.7-0.5)%10)+0.5 for x in ex]
+        ny=[1.65+0.16*math.sin(i*0.9+phase*2.2) for i in range(9)]
+        nhx=[((x-phase*1.15-0.5)%10)+0.5 for x in hx]
+        nhy=[-0.35+0.13*math.cos(i+phase*1.7) for i in range(8)]
+        frames.append(go.Frame(name=str(step),data=[
+            go.Scatter(x=nx,y=ny),go.Scatter(x=nhx,y=nhy)],traces=[1,2]))
+    fig.frames=frames
+    fig.update_layout(title=f"Carrier transport · {material} · Eg {eg:.2f} eV",
+        xaxis=dict(visible=False,range=[0,10]),yaxis=dict(visible=False,range=[-0.8,2.2]),
+        height=330,showlegend=True,legend=dict(orientation="h",y=1.12,x=0.02),
+        updatemenus=[dict(type="buttons",showactive=False,direction="left",x=0.02,y=-0.16,
+          buttons=[dict(label="▶ Play",method="animate",args=[None,{"frame":{"duration":90,"redraw":True},"fromcurrent":True,"transition":{"duration":0}}]),
+                   dict(label="Ⅱ Pause",method="animate",args=[[None],{"frame":{"duration":0,"redraw":False},"mode":"immediate","transition":{"duration":0}}])])],
+        annotations=[dict(x=0.5,y=2.02,text="CONDUCTION / ELECTRON FLOW",showarrow=False,
+                          xanchor="left",font=dict(size=10,color="#80DCEB")),
+                     dict(x=0.5,y=-0.63,text="VALENCE / HOLE MOTION",showarrow=False,
+                          xanchor="left",font=dict(size=10,color="#D8B77A"))])
+    return chart_layout(fig,330)
+
+
 def chart_layout(fig, height=360):
     fig.update_layout(template="plotly_dark",height=height,margin=dict(l=12,r=12,t=38,b=12),
         paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
@@ -185,6 +252,27 @@ div[data-testid="stMetric"]:hover{transform:translateY(-4px);border-color:rgba(9
 @keyframes orbFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-34px,24px,0)}}
 @keyframes chartEnter{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Classic modern scientific instrument finish */
+:root{--ink:#edf0ee;--muted:#a5adae;--cyan:#83cbd1;--violet:#b9a17c;--line:rgba(193,183,158,.17)}
+.stApp{background:radial-gradient(ellipse at 12% 0%,rgba(67,112,119,.19),transparent 36%),radial-gradient(ellipse at 92% 8%,rgba(153,123,78,.12),transparent 32%),#0b1217}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#111b20,#0b1217);border-right:1px solid rgba(193,183,158,.2)}
+.hero{border-color:rgba(190,174,142,.32);background:linear-gradient(112deg,rgba(19,38,43,.97),rgba(25,39,45,.94) 62%,rgba(54,50,42,.82));box-shadow:0 24px 70px rgba(0,0,0,.27)}
+.hero:before{background:rgba(104,183,185,.15)}
+.hero h1{font-family:'Manrope',sans-serif;letter-spacing:-2.8px}
+.eyebrow,.section-kicker{color:#bda77f}
+.hero-tag{border-color:rgba(189,167,127,.34);color:#e2d1ad;background:rgba(189,167,127,.07)}
+.hero-tag:before{background:#c8b184;box-shadow:0 0 9px #c8b184}
+.panel{background:linear-gradient(145deg,rgba(24,39,43,.91),rgba(15,26,30,.9));border-color:rgba(193,183,158,.17);box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.panel:hover{border-color:rgba(131,203,209,.36)}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(27,43,47,.92),rgba(16,28,32,.92));border-color:rgba(193,183,158,.18)}
+.stTabs [data-baseweb="tab-list"]{background:rgba(17,29,33,.88);border-color:rgba(193,183,158,.17)}
+.stTabs [aria-selected="true"]{background:linear-gradient(100deg,rgba(90,153,155,.22),rgba(166,137,91,.18));color:#f0eee7}
+.stButton>button,.stDownloadButton>button{border-color:rgba(177,157,119,.48);background:linear-gradient(110deg,#315e61,#6c5b43)}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:#c9b58e;box-shadow:0 8px 25px rgba(151,128,85,.18)}
+.stSelectbox>div>div,.stTextInput input,.stTextArea textarea{background:#142126!important;border-color:rgba(193,183,158,.19)!important}
+.stPlotlyChart{border:1px solid rgba(193,183,158,.10);border-radius:16px;overflow:hidden;background:rgba(17,29,33,.28)}
+@media(max-width:800px){.hero{padding:24px 22px;border-radius:18px}.hero h1{font-size:40px}.block-container{padding-left:1rem;padding-right:1rem}}
 </style>
 <div class="hero">
   <div class="eyebrow">Semiconductor physics · interactive laboratory</div>
@@ -197,7 +285,7 @@ div[data-testid="stMetric"]:hover{transform:translateY(-4px);border-color:rgba(9
 with st.sidebar:
     st.markdown("## ⚛️ SemiSim")
     st.caption("SEMICONDUCTOR LAB / 01")
-    page=st.radio("WORKSPACE",["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Analytics","Material Optimizer","Lab Report"],label_visibility="visible")
+    page=st.radio("WORKSPACE",["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"],label_visibility="visible")
     st.divider()
     st.markdown("**MATERIAL DATABASE**")
     st.caption("05 semiconductor materials")
@@ -289,6 +377,27 @@ elif page=="3D Crystal Model":
     with a: metric_card("Crystal family",m["crystal"],"MATERIAL DATABASE VALUE")
     with b: metric_card("Lattice view","INTERACTIVE 3D","ROTATE · PAN · ZOOM")
     st.info("The 3D lattice is an illustrative two-species teaching model, not an exact crystallographic unit cell or bond-length model. Use a crystallography dataset for atomically precise structures.")
+
+
+elif page=="Energy Band Studio":
+    section("Energy band studio","Explore the bandgap, Fermi-level position and conceptual carrier motion as experimental conditions change.")
+    left,right=st.columns([0.78,1.22],gap="large")
+    with left:
+        material=st.selectbox("MATERIAL",list(MATERIALS),format_func=lambda k:f'{MATERIALS[k]["name"]} · {k}',key="band_material")
+        temp=st.slider("TEMPERATURE (°C)",-20,150,25,1,key="band_temp")
+        doping=st.slider("DOPING · log₁₀ cm⁻³",13.0,19.0,15.0,.1,key="band_doping")
+        light=st.slider("ILLUMINATION",0.0,100.0,20.0,1.0,key="band_light")
+        eg=bandgap(material,temp)
+        ni=intrinsic_carrier(material,temp)
+        st.metric("Calculated bandgap",f"{eg:.4f} eV")
+        st.metric("Intrinsic carrier concentration",f"{ni:.3e} cm⁻³")
+        st.caption("Band edges use the selected material's Varshni bandgap. The Fermi-level offset and carrier animation are conceptual teaching visuals, not a self-consistent quantum or drift-diffusion solution.")
+    with right:
+        st.plotly_chart(energy_band_figure(material,temp,doping),use_container_width=True,config={"displaylogo":False,"responsive":True})
+    st.markdown("#### Animated charge transport")
+    st.plotly_chart(carrier_motion_figure(material,temp,doping,light),use_container_width=True,
+                    config={"displaylogo":False,"responsive":True})
+    st.caption("Use the Play control to animate electron and hole motion through the schematic lattice. Temperature changes the calculated bandgap; doping and illumination adjust the illustrative carrier motion.")
 
 elif page=="Analytics":
     section("Analytics studio","Interactive response curves for temperature, doping and material comparison.")
