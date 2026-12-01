@@ -666,20 +666,21 @@ with header_left:
 # Persistent bottom workspace navigation, matching the compact icon dock in the reference.
 page_icons = ["⌂", "▱", "⚗", "◈", "∿", "◔", "◎", "▤"]
 page_labels = ["Home", "Materials", "Simulation", "Crystal", "Bands", "Analytics", "Optimize", "Reports"]
-nav_cols = st.columns(8, gap="small")
-for idx, nav_col in enumerate(nav_cols):
-    with nav_col:
-        with st.container(key=f"nav-item-{idx}"):
-            if st.button(
-                page_icons[idx],
-                key=f"workspace_select_{idx}",
-                help=WORKSPACES[idx],
-                type="primary" if st.session_state["workspace"] == WORKSPACES[idx] else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["workspace"] = WORKSPACES[idx]
-                st.rerun()
-            st.markdown(f'<div class="nav-caption">{page_labels[idx]}</div>', unsafe_allow_html=True)
+with st.container(key="workspace-nav"):
+    nav_cols = st.columns(8, gap="small")
+    for idx, nav_col in enumerate(nav_cols):
+        with nav_col:
+            with st.container(key=f"nav-item-{idx}"):
+                if st.button(
+                    page_icons[idx],
+                    key=f"workspace_select_{idx}",
+                    help=WORKSPACES[idx],
+                    type="primary" if st.session_state["workspace"] == WORKSPACES[idx] else "secondary",
+                    use_container_width=True,
+                ):
+                    st.session_state["workspace"] = WORKSPACES[idx]
+                    st.rerun()
+                st.markdown(f'<div class="nav-caption">{page_labels[idx]}</div>', unsafe_allow_html=True)
 
 page = st.session_state["workspace"]
 
