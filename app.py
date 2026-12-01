@@ -564,82 +564,103 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Workspace navigation — instrument-console treatment */
-section[data-testid="stSidebar"] [data-testid="stRadio"]{
-  margin:8px 0 18px;
-  padding:9px;
-  border:1px solid rgba(200,173,120,.13);
-  border-radius:9px;
-  background:linear-gradient(145deg,rgba(25,37,39,.82),rgba(13,21,23,.88));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 12px 28px rgba(0,0,0,.12);
-}
-section[data-testid="stSidebar"] [data-testid="stRadio"] > label{
-  display:none!important;
-}
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  counter-reset:workspace-item;
-}
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label{
-  counter-increment:workspace-item;
-  position:relative;
-  display:flex;
-  align-items:center;
-  min-height:43px;
-  box-sizing:border-box;
-  padding:0 11px!important;
+/* Floating workspace navigation inspired by the reference bottom-tab bar */
+.block-container{padding-bottom:7.5rem!important}
+div[data-testid="stRadio"]:has(input[type="radio"]){
+  position:fixed!important;
+  z-index:999999!important;
+  left:calc(50% + 10.5rem)!important;
+  bottom:18px!important;
+  transform:translateX(-50%)!important;
+  width:min(1100px,calc(100vw - 23rem))!important;
   margin:0!important;
-  border:1px solid transparent;
-  border-radius:6px!important;
-  background:transparent;
+  padding:9px 12px!important;
+  border:1px solid rgba(200,173,120,.22)!important;
+  border-radius:18px!important;
+  background:rgba(14,25,28,.92)!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(22px) saturate(130%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(130%)!important;
+}
+div[data-testid="stRadio"]:has(input[type="radio"]) > label{display:none!important}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]::-webkit-scrollbar{display:none}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-height:46px!important;
+  min-width:0!important;
+  padding:0 13px!important;
+  margin:0!important;
+  border:1px solid transparent!important;
+  border-radius:13px!important;
+  background:transparent!important;
   color:#9eaaa5!important;
-  font:500 11px "DM Mono",Consolas,monospace;
-  letter-spacing:.025em;
-  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease!important;
+  white-space:nowrap!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:before{
-  content:counter(workspace-item,decimal-leading-zero);
-  display:inline-grid;
-  place-items:center;
-  width:25px;
-  height:24px;
-  flex:0 0 25px;
-  margin-right:12px;
-  border-right:1px solid rgba(200,173,120,.18);
-  color:#65746f;
-  font:9px "DM Mono",Consolas,monospace;
-  letter-spacing:0;
-  transition:color .2s ease,border-color .2s ease;
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:before{
+  display:inline-grid!important;
+  place-items:center!important;
+  width:19px!important;
+  height:19px!important;
+  flex:0 0 19px!important;
+  margin:0!important;
+  border:0!important;
+  color:#82928c!important;
+  font:17px Georgia,serif!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover{
-  transform:translateX(2px);
-  background:rgba(121,201,193,.055)!important;
-  border-color:rgba(121,201,193,.12);
-  color:#e6efeb!important;
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(1):before{content:"⌂"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(2):before{content:"◫"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(3):before{content:"◉"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(4):before{content:"◇"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(5):before{content:"∿"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(6):before{content:"◌"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(7):before{content:"◎"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(8):before{content:"▤"}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:hover{
+  background:rgba(121,201,193,.075)!important;
+  color:#e7f0eb!important;
+  transform:translateY(-1px)!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){
-  background:linear-gradient(100deg,rgba(74,145,139,.22),rgba(200,173,120,.075))!important;
-  border-color:rgba(121,201,193,.23);
-  box-shadow:inset 2px 0 0 var(--lab-brass),0 5px 16px rgba(0,0,0,.12);
-  color:#eaf4ef!important;
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked){
+  background:linear-gradient(110deg,rgba(82,164,154,.23),rgba(200,173,120,.13))!important;
+  border-color:rgba(121,201,193,.28)!important;
+  box-shadow:inset 0 0 0 1px rgba(121,201,193,.045),0 5px 18px rgba(0,0,0,.16)!important;
+  color:#eaf6ef!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked):before{
-  color:var(--lab-brass);
-  border-right-color:rgba(200,173,120,.38);
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked):before{color:#c8ad78!important}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label p{
+  margin:0!important;
+  font:600 10px "DM Mono",Consolas,monospace!important;
+  letter-spacing:.015em!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p{
-  margin:0;
-  font-size:11px;
-  line-height:1.2;
+div[data-testid="stRadio"]:has(input[type="radio"]) [data-baseweb="radio"]>div:first-child,
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radio"] svg{display:none!important}
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:focus-within{
+  outline:1px solid rgba(121,201,193,.65)!important;
+  outline-offset:2px!important;
 }
-section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:focus-within{
-  outline:1px solid rgba(121,201,193,.45);
-  outline-offset:2px;
+@media(max-width:1100px){
+  div[data-testid="stRadio"]:has(input[type="radio"]){left:50%!important;width:calc(100vw - 28px)!important;bottom:10px!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]{justify-content:flex-start!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{padding:0 12px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label{transition:none!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{transition:none!important}
 }
 </style>
 """, unsafe_allow_html=True)
@@ -647,14 +668,13 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] lab
 WORKSPACES = ["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"]
 
 with st.sidebar:
-    st.markdown('<div class="brand-lockup"><div class="brand-mark">S<span>.</span></div><div><div class="brand-name">SEMISIM</div><div class="brand-sub">SEMICONDUCTOR LAB</div></div></div><div class="sidebar-rule"></div><div class="side-label">WORKSPACES</div>',unsafe_allow_html=True)
-    page=st.radio("WORKSPACE",WORKSPACES,label_visibility="collapsed",key="workspace")
-    st.markdown('<div class="sidebar-rule"></div><div class="side-label">MATERIAL LIBRARY</div>',unsafe_allow_html=True)
+    st.markdown('<div class="brand-lockup"><div class="brand-mark">S<span>.</span></div><div><div class="brand-name">SEMISIM</div><div class="brand-sub">SEMICONDUCTOR LAB</div></div></div><div class="sidebar-rule"></div><div class="side-label">MATERIAL LIBRARY</div>',unsafe_allow_html=True)
     for key,item in MATERIALS.items():
         st.markdown(f'<div class="material-index"><span class="material-symbol">{key}</span><span>{item["name"]}</span><span class="material-eg">{item["Eg0"]:.2f} eV</span></div>',unsafe_allow_html=True)
     st.markdown('<div class="sidebar-bottom"><span class="status-dot"></span>SIMULATION ENGINE READY<div class="sidebar-version">BUILD 02.12 · MATERIAL DATABASE</div></div>',unsafe_allow_html=True)
 
 st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
+page=st.radio("WORKSPACE",WORKSPACES,label_visibility="collapsed",key="workspace",horizontal=True)
 
 def section(title,subtitle):
     st.markdown(f'<div class="workspace-head"><div class="eyebrow">SEMI / WORKSPACE — {page.upper()}</div><h1>{title}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
