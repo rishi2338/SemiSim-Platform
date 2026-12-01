@@ -61,40 +61,95 @@ def optimization_scores(application):
     return pd.DataFrame(rows).sort_values("Suitability (%)",ascending=False).reset_index(drop=True)
 
 def crystal_figure(material):
-    # A clean schematic two-species cubic unit cell. It is an interactive teaching
-    # visual, not an atomically exact crystallographic refinement.
-    coords=[]
-    for x in range(3):
-        for y in range(3):
-            for z in range(3):
-                if (x+y+z) % 2 == 0:
-                    coords.append((x,y,z,0))
-                else:
-                    coords.append((x,y,z,1))
-    edges=[]
-    for i,a in enumerate(coords):
-        for j,b in enumerate(coords):
-            if j <= i: continue
-            d=sum((a[k]-b[k])**2 for k in range(3))
-            if d == 1:
-                edges.append((a,b))
-    ex,ey,ez=[],[],[]
-    for a,b in edges:
-        ex += [a[0],b[0],None]; ey += [a[1],b[1],None]; ez += [a[2],b[2],None]
-    fig=go.Figure()
-    fig.add_trace(go.Scatter3d(x=ex,y=ey,z=ez,mode="lines",line=dict(color="rgba(120,170,210,.32)",width=4),hoverinfo="skip",showlegend=False))
-    for species,color,label in [(0,"#61D9FF","Atom A"),(1,"#B49AFF","Atom B")]:
-        pts=[p for p in coords if p[3]==species]
-        fig.add_trace(go.Scatter3d(x=[p[0] for p in pts],y=[p[1] for p in pts],z=[p[2] for p in pts],
-            mode="markers",name=label,marker=dict(size=10,color=color,opacity=.96,line=dict(color="white",width=1)),
-            hovertemplate="x=%{x}, y=%{y}, z=%{z}<extra>"+label+"</extra>"))
-    fig.update_layout(template="plotly_dark",height=410,margin=dict(l=0,r=0,t=10,b=0),
-        paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
-        legend=dict(orientation="h",y=1.02,x=0.02),
-        scene=dict(bgcolor="rgba(0,0,0,0)",xaxis=dict(visible=False),yaxis=dict(visible=False),zaxis=dict(visible=False),
-                   aspectmode="cube",camera=dict(eye=dict(x=1.65,y=1.55,z=1.35))))
-    return fig
+    """Interactive diamond/zincblende-style 3D teaching lattice.
 
+    The repeated conventional-cell basis gives a fuller crystal view than a
+    simple checkerboard grid. Bonds are nearest-neighbour schematic links;
+    this is still a visualization, not a crystallographic refinement.
+    """
+    # FCC conventional-cell positions and the diamond/zincblende basis shift.
+    fcc = [(0,0,0), (0,.5,.5), (.5,0,.5), (.5,.5,0)]
+    basis = [(x,y,z,0) for x,y,z in fcc]
+    basis += [((x+.25)%1, (y+.25)%1, (z+.25)%1, 1) for x,y,z in fcc]
+    atoms = []
+    for ix in range(2):
+        for iy in range(2):
+            for iz in range(2):
+                for x,y,z,species in basis:
+                    atoms.append((ix+x, iy+y, iz+z, species))
+
+    # Draw nearest-neighbour bonds between the two sublattices.
+    bond_x, bond_y, bond_z = [], [], []
+    cutoff = math.sqrt(3) / 4 + 1e-6
+    for i, a in enumerate(atoms):
+        for b in atoms[i+1:]:
+            if a[3] == b[3]:
+                continue
+            d2 = (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2
+            if abs(math.sqrt(d2)-cutoff) < 1e-5:
+                bond_x += [a[0], b[0], None]
+                bond_y += [a[1], b[1], None]
+                bond_z += [a[2], b[2], None]
+
+    fig = go.Figure()
+    fig.add_trace(go.Scatter3d(
+        x=bond_x, y=bond_y, z=bond_z, mode="lines",
+        line=dict(color="rgba(151,190,184,.48)", width=4),
+        hoverinfo="skip", showlegend=False, name="Nearest-neighbour bonds"
+    ))
+
+    elemental = material in ("Si", "Ge")
+    species_styles = [
+        (0, "#79c9c1" if elemental else "#70d6e2",
+         material if elemental else "Sublattice A"),
+        (1, "#c8ad78" if elemental else "#c7a6e8",
+         material if elemental else "Sublattice B"),
+    ]
+    for species, color, label in species_styles:
+        pts = [p for p in atoms if p[3] == species]
+        fig.add_trace(go.Scatter3d(
+            x=[p[0] for p in pts], y=[p[1] for p in pts], z=[p[2] for p in pts],
+            mode="markers", name=label,
+            marker=dict(size=8 if elemental else 9, color=color, opacity=1,
+                        line=dict(color="rgba(245,245,235,.88)", width=1.2)),
+            hovertemplate=(f"{label}<br>x=%{{x:.2f}}<br>y=%{{y:.2f}}<br>z=%{{z:.2f}}"
+                           "<extra></extra>")
+        ))
+
+    # Subtle wireframe around the 2x2x2 supercell.
+    corners = [(0,0,0),(2,0,0),(2,2,0),(0,2,0),(0,0,2),(2,0,2),(2,2,2),(0,2,2)]
+    pairs = [(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),
+             (0,4),(1,5),(2,6),(3,7)]
+    cx, cy, cz = [], [], []
+    for i,j in pairs:
+        cx += [corners[i][0],corners[j][0],None]
+        cy += [corners[i][1],corners[j][1],None]
+        cz += [corners[i][2],corners[j][2],None]
+    fig.add_trace(go.Scatter3d(
+        x=cx,y=cy,z=cz,mode="lines",
+        line=dict(color="rgba(200,173,120,.32)",width=3,dash="dot"),
+        hoverinfo="skip",showlegend=False,name="Cell boundary"
+    ))
+    fig.update_layout(
+        template="plotly_dark", height=520,
+        margin=dict(l=0,r=0,t=42,b=0),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        title=dict(text=f"{material}  /  2 × 2 × 2 CRYSTAL SUPERCELL",
+                   x=.04,y=.97,font=dict(size=12,color="#c8ad78")),
+        legend=dict(orientation="h",y=1.02,x=.04,
+                    bgcolor="rgba(12,19,20,.55)",font=dict(size=10)),
+        scene=dict(
+            bgcolor="rgba(0,0,0,0)", aspectmode="cube",
+            xaxis=dict(visible=False,range=[-.15,2.15]),
+            yaxis=dict(visible=False,range=[-.15,2.15]),
+            zaxis=dict(visible=False,range=[-.15,2.15]),
+            camera=dict(eye=dict(x=1.75,y=1.65,z=1.35),
+                        projection=dict(type="perspective")),
+            dragmode="orbit"
+        ),
+        uirevision=f"crystal-{material}"
+    )
+    return fig
 
 
 def dashboard_crystal_figure(material="Si"):
@@ -369,6 +424,10 @@ section[data-testid="stSidebar"]{
   border-right:1px solid var(--hairline-strong);
 }
 section[data-testid="stSidebar"] *{color:var(--text)}
+/* Hide Streamlit's circular radio markers; keep the workspace list clean. */
+section[data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child{display:none!important}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] svg{display:none!important}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label{padding-left:12px!important}
 section[data-testid="stSidebar"] [data-testid="stRadio"] label{
   border-radius:6px;padding:7px 9px;margin:2px 0;
   transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);
