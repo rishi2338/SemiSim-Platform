@@ -728,7 +728,7 @@ if page=="Overview":
     st.markdown('<div class="section-kicker">03 / MATERIAL CATALOGUE</div>',unsafe_allow_html=True)
     cols=st.columns(len(MATERIALS))
     for (key,item),col in zip(MATERIALS.items(),cols):
-        with col: st.markdown(f'<div class="panel"><div style="font:600 22px 'Space Grotesk',sans-serif;color:#79c9c1">{key}</div><b>{item["name"]}</b><p style="font-size:10px;color:#8c9a95">{item["crystal"]}</p><div style="font:18px var(--lab-mono);color:#c8ad78">{item["Eg0"]:.2f} eV</div></div>',unsafe_allow_html=True)
+        with col: st.markdown(f"""<div class="panel"><div style="font:600 22px 'Space Grotesk',sans-serif;color:#79c9c1">{key}</div><b>{item["name"]}</b><p style="font-size:10px;color:#8c9a95">{item["crystal"]}</p><div style="font:18px var(--lab-mono);color:#c8ad78">{item["Eg0"]:.2f} eV</div></div>""",unsafe_allow_html=True)
 
 elif page=="Material Explorer":
     section("Material explorer.","Inspect the physical constants and application profile of each semiconductor.")
@@ -788,7 +788,7 @@ elif page=="3D Crystal Model":
         st.markdown('<div class="section-kicker">01 / THREE-DIMENSIONAL LATTICE</div>',unsafe_allow_html=True)
         st.plotly_chart(crystal_figure(material),use_container_width=True,config={"displaylogo":False,"scrollZoom":True,"responsive":True})
     with right:
-        st.markdown(f'<div class="panel"><div class="section-kicker">SELECTED MATERIAL</div><div style="font:600 54px 'Space Grotesk',sans-serif;color:#79c9c1;margin-top:20px">{m["formula"]}</div><h3>{m["name"]}</h3><hr><p>CRYSTAL FAMILY<br><b>{m["crystal"]}</b></p><p>MATERIAL CLASS<br><b>{m["type"]}</b></p><p>REFERENCE Eg<br><b>{m["Eg0"]:.2f} eV</b></p></div>',unsafe_allow_html=True)
+        st.markdown(f"""<div class="panel"><div class="section-kicker">SELECTED MATERIAL</div><div style="font:600 54px 'Space Grotesk',sans-serif;color:#79c9c1;margin-top:20px">{m["formula"]}</div><h3>{m["name"]}</h3><hr><p>CRYSTAL FAMILY<br><b>{m["crystal"]}</b></p><p>MATERIAL CLASS<br><b>{m["type"]}</b></p><p>REFERENCE Eg<br><b>{m["Eg0"]:.2f} eV</b></p></div>""",unsafe_allow_html=True)
         st.info("Illustrative two-species teaching lattice; not an exact crystallographic unit cell or bond-length model.")
     st.markdown('<div class="section-kicker">02 / INSPECTION GUIDE</div>',unsafe_allow_html=True)
     x,y,z=st.columns(3)
@@ -852,7 +852,7 @@ elif page=="Material Optimizer":
         st.caption("The current ranking is a weighted heuristic comparison, not an experimentally validated device-performance prediction.")
     ranking=optimization_scores(application);best=ranking.iloc[0]
     with right:
-        st.markdown(f'<div class="panel"><div class="section-kicker">TOP RANKED / {application.upper()}</div><div style="font:600 30px 'Space Grotesk',sans-serif;margin:10px 0">{best["Material"]}</div><div style="font:20px var(--lab-mono);color:#79c9c1">{best["Suitability (%)"]}% <span style="font:9px var(--lab-mono);color:#8c9a95">HEURISTIC SCORE</span></div></div>',unsafe_allow_html=True)
+        st.markdown(f"""<div class="panel"><div class="section-kicker">TOP RANKED / {application.upper()}</div><div style="font:600 30px 'Space Grotesk',sans-serif;margin:10px 0">{best["Material"]}</div><div style="font:20px var(--lab-mono);color:#79c9c1">{best["Suitability (%)"]}% <span style="font:9px var(--lab-mono);color:#8c9a95">HEURISTIC SCORE</span></div></div>""",unsafe_allow_html=True)
     fig=go.Figure(go.Bar(x=ranking["Suitability (%)"],y=ranking["Material"],orientation="h",marker=dict(color=ranking["Suitability (%)"],colorscale=[[0,"#35585a"],[1,"#78c8c0"]],line=dict(width=0)),text=ranking["Suitability (%)"].astype(str)+"%",textposition="outside"))
     fig.update_layout(title=f"Relative material score · {application}",xaxis_title="Heuristic score (%)",yaxis_title="",yaxis=dict(autorange="reversed"),xaxis=dict(range=[0,115]))
     st.plotly_chart(chart_layout(fig,360),use_container_width=True,config={"displaylogo":False})
