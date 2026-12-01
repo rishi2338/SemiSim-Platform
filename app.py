@@ -564,88 +564,76 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Expandable floating workspace navigation */
-.block-container{padding-bottom:7.5rem!important}
-
-/* Centered workspace launcher */
+/* Compact, viewport-safe workspace launcher */
+.block-container{padding-bottom:3rem!important}
 .st-key-workspace-menu{
   position:fixed!important;
   z-index:1000001!important;
   top:50%!important;
   left:50%!important;
   transform:translate(-50%,-50%)!important;
-  width:min(760px,calc(100vw - 36px))!important;
-  padding:26px 28px 28px!important;
-  border:1px solid rgba(200,173,120,.34)!important;
-  border-radius:24px!important;
+  width:min(620px,calc(100vw - 32px))!important;
+  max-height:calc(100dvh - 32px)!important;
+  overflow-y:auto!important;
+  padding:20px 22px 22px!important;
+  border:1px solid rgba(200,173,120,.30)!important;
+  border-radius:19px!important;
   background:linear-gradient(145deg,rgba(17,34,43,.985),rgba(12,23,39,.985))!important;
-  box-shadow:0 28px 100px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  backdrop-filter:blur(26px) saturate(135%)!important;
-  animation:workspacePop .28s cubic-bezier(.2,.8,.2,1) both!important;
+  box-shadow:0 22px 72px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(22px) saturate(130%)!important;
+  animation:workspacePop .24s cubic-bezier(.2,.8,.2,1) both!important;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(121,201,193,.35) transparent;
 }
 .st-key-workspace-menu:before{
-  content:"";
-  position:fixed;
-  z-index:-1;
-  inset:-100vh -100vw;
-  background:rgba(2,8,15,.62);
-  backdrop-filter:blur(5px);
-  -webkit-backdrop-filter:blur(5px);
+  content:"";position:fixed;z-index:-1;inset:-100vh -100vw;
+  background:rgba(2,8,15,.58);backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
 }
 .st-key-workspace-menu [data-testid="stButton"]>button{
-  min-height:84px!important;
-  width:100%!important;
-  white-space:normal!important;
-  border:1px solid rgba(139,174,215,.16)!important;
-  border-radius:15px!important;
-  background:linear-gradient(145deg,rgba(28,48,61,.9),rgba(15,29,44,.94))!important;
-  color:#dce9f8!important;
-  font:600 12px "DM Mono",Consolas,monospace!important;
-  letter-spacing:.04em!important;
-  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease!important;
+  min-height:58px!important;height:auto!important;width:100%!important;
+  padding:10px 8px!important;white-space:normal!important;
+  border:1px solid rgba(139,174,215,.15)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,rgba(28,48,61,.88),rgba(15,29,44,.94))!important;
+  color:#dce9f8!important;font:600 11px "DM Mono",Consolas,monospace!important;
+  letter-spacing:.015em!important;line-height:1.25!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
 }
 .st-key-workspace-menu [data-testid="stButton"]>button:hover{
-  transform:translateY(-3px)!important;
-  border-color:rgba(121,201,193,.65)!important;
+  transform:translateY(-2px)!important;border-color:rgba(121,201,193,.65)!important;
   background:linear-gradient(145deg,rgba(42,86,87,.7),rgba(27,44,62,.98))!important;
-  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
-  color:#f3ffff!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.2)!important;color:#f3ffff!important;
 }
 .st-key-workspace-trigger{
-  position:fixed!important;
-  top:88px!important;
-  right:28px!important;
-  z-index:1000002!important;
-  width:48px!important;
-  min-width:48px!important;
-  margin:0!important;
+  position:fixed!important;top:76px!important;right:22px!important;
+  z-index:1000002!important;width:40px!important;min-width:40px!important;margin:0!important;
 }
 .st-key-workspace-trigger [data-testid="stButton"]>button{
-  min-width:44px!important;
-  width:44px!important;
-  height:42px!important;
-  padding:0!important;
-  border-radius:13px!important;
-  border:1px solid rgba(200,173,120,.36)!important;
-  background:rgba(17,34,43,.82)!important;
-  color:#bfe8e2!important;
-  font-size:22px!important;
-  line-height:1!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
+  min-width:38px!important;width:38px!important;height:36px!important;
+  padding:0!important;border-radius:10px!important;
+  border:1px solid rgba(200,173,120,.32)!important;
+  background:rgba(17,34,43,.88)!important;color:#bfe8e2!important;
+  font-size:18px!important;line-height:1!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.18)!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease!important;
 }
 .st-key-workspace-trigger [data-testid="stButton"]>button:hover{
-  border-color:#79c9c1!important;
-  background:rgba(39,83,83,.88)!important;
+  border-color:#79c9c1!important;background:rgba(39,83,83,.92)!important;
   transform:translateY(-1px)!important;
 }
 @keyframes workspacePop{
-  from{opacity:0;transform:translate(-50%,-47%) scale(.965);filter:blur(5px)}
+  from{opacity:0;transform:translate(-50%,-48%) scale(.975);filter:blur(3px)}
   to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
 }
-@media(max-width:640px){
-  .st-key-workspace-trigger{top:76px!important;right:16px!important}
-  .st-key-workspace-menu{padding:18px 14px!important;width:calc(100vw - 24px)!important}
-  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:70px!important;font-size:10px!important}
+@media(max-width:760px){
+  .st-key-workspace-menu{width:calc(100vw - 24px)!important;padding:16px 14px!important;max-height:calc(100dvh - 24px)!important}
+  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:52px!important;font-size:10px!important}
+  .st-key-workspace-trigger{top:68px!important;right:14px!important}
+}
+@media(max-width:480px){
+  .st-key-workspace-menu{padding:13px 11px!important;border-radius:15px!important}
+  .st-key-workspace-menu [data-testid="stHorizontalBlock"]{gap:6px!important}
+  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:48px!important;padding:7px 4px!important;font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){
   .st-key-workspace-menu,.st-key-workspace-menu [data-testid="stButton"]>button,
@@ -664,19 +652,22 @@ with st.sidebar:
 
 st.session_state.setdefault("workspace", "Overview")
 st.session_state.setdefault("workspace_menu_open", False)
+
 header_left, header_right = st.columns([1, 0.08], vertical_alignment="center")
 with header_left:
     st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
-with header_right:
-    with st.container(key="workspace-trigger"):
-        if st.button("☰", key="workspace_menu_toggle", help="Open workspace navigation"):
-            st.session_state["workspace_menu_open"] = not st.session_state["workspace_menu_open"]
+
+# Keep the launcher independent of the header columns so it remains fixed
+# and reachable at every viewport width and height.
+with st.container(key="workspace-trigger"):
+    if st.button("☰", key="workspace_menu_toggle", help="Open workspace navigation"):
+        st.session_state["workspace_menu_open"] = not st.session_state["workspace_menu_open"]
 
 if st.session_state["workspace_menu_open"]:
     with st.container(key="workspace-menu"):
         menu_title, menu_close = st.columns([1, 0.08], vertical_alignment="center")
         with menu_title:
-            st.markdown('<div class="eyebrow">SEMI / NAVIGATION</div><h2 style="margin:4px 0 18px;color:#f1f7f5">Choose a workspace</h2>', unsafe_allow_html=True)
+            st.markdown('<div class="eyebrow">SEMI / NAVIGATION</div><h3 style="margin:3px 0 14px;color:#f1f7f5;font-size:20px">Choose a workspace</h3>', unsafe_allow_html=True)
         with menu_close:
             if st.button("×", key="workspace_menu_close", help="Close navigation"):
                 st.session_state["workspace_menu_open"] = False
@@ -688,7 +679,7 @@ if st.session_state["workspace_menu_open"]:
                 idx = row_start + offset
                 workspace_name = WORKSPACES[idx]
                 with menu_col:
-                    label = f'{workspace_icons[idx]}\\n{workspace_name}'
+                    label = f"{workspace_icons[idx]}  {workspace_name}"
                     if st.button(label, key=f"workspace_select_{idx}", use_container_width=True):
                         st.session_state["workspace"] = workspace_name
                         st.session_state["workspace_menu_open"] = False
