@@ -321,6 +321,129 @@ div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(27,43,47,.92)
 .stPlotlyChart:hover{filter:brightness(1.045)}
 @media(max-width:900px){.dashboard-focus{min-height:0}.dashboard-focus h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.stPlotlyChart,.dashboard-focus,.dashboard-note{transition:none!important}}
+
+/* ============================================================
+   SemiSim supplied redesign integration
+   Native Streamlit implementation of tokens.css + motion.css.
+   The React-only shell is intentionally not loaded by Streamlit.
+   ============================================================ */
+:root {
+  --bg:#111416;
+  --surface:#16191c;
+  --surface-hover:#1b1f23;
+  --surface-sunken:#0d1012;
+  --hairline:rgba(255,255,255,.075);
+  --hairline-strong:rgba(255,255,255,.13);
+  --teal:#14b8a6;
+  --teal-dim:rgba(20,184,166,.16);
+  --cyan:#22d3ee;
+  --cyan-dim:rgba(34,211,238,.14);
+  --brass:#c9a227;
+  --brass-dim:rgba(201,162,39,.18);
+  --text:#e7ecef;
+  --text-dim:#8a949b;
+  --text-faint:#5a646b;
+  --font-ui:Inter,system-ui,-apple-system,sans-serif;
+  --font-data:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  --dur-fast:150ms;
+  --dur-page:220ms;
+  --dur-morph:600ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+}
+html,body,[class*="css"]{font-family:var(--font-ui)}
+.stApp{
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(20,184,166,.10),transparent 36%),
+    radial-gradient(ellipse at 92% 8%,rgba(201,162,39,.055),transparent 30%),
+    var(--bg);
+}
+[data-testid="stHeader"]{background:rgba(17,20,22,.82);backdrop-filter:blur(14px)}
+.block-container{max-width:1500px;padding-top:1.35rem;padding-bottom:3rem}
+section[data-testid="stSidebar"]{
+  background:linear-gradient(180deg,#161b1e,#111619);
+  border-right:1px solid var(--hairline-strong);
+}
+section[data-testid="stSidebar"] *{color:var(--text)}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label{
+  border-radius:6px;padding:7px 9px;margin:2px 0;
+  transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:var(--surface-hover)}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){
+  background:var(--cyan-dim);color:#a8edf5;border-left:2px solid var(--brass);
+}
+.hero{
+  border-radius:8px;
+  border:1px solid var(--hairline-strong);
+  background:linear-gradient(112deg,rgba(22,31,34,.98),rgba(20,29,31,.96) 66%,rgba(45,41,31,.88));
+  box-shadow:0 18px 54px rgba(0,0,0,.22);
+}
+.hero:before{background:rgba(34,211,238,.12)}
+.hero:after{background:rgba(201,162,39,.10)}
+.hero h1{font-weight:650;letter-spacing:-2px}
+.eyebrow,.section-kicker{color:#c9a227;letter-spacing:.14em}
+.hero-tag{border-radius:4px;border-color:rgba(201,162,39,.34);background:rgba(201,162,39,.06);color:#dfc98e}
+.hero-tag:before{background:var(--brass);box-shadow:0 0 9px var(--brass)}
+.panel{
+  border-radius:6px;
+  background:linear-gradient(145deg,rgba(25,31,33,.94),rgba(19,24,26,.96));
+  border:1px solid var(--hairline);
+  box-shadow:none;
+  transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.panel:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.28);background:var(--surface-hover)}
+.metric-label{color:var(--text-dim);letter-spacing:.1em}
+.metric-value{font-family:var(--font-data);font-variant-numeric:tabular-nums;color:var(--text)}
+.metric-foot{color:var(--cyan)}
+div[data-testid="stMetric"]{
+  border-radius:6px;background:var(--surface);border:1px solid var(--hairline);
+  box-shadow:none;transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+div[data-testid="stMetric"]:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.28);box-shadow:none}
+div[data-testid="stMetric"] label{color:var(--text-dim)}
+div[data-testid="stMetric"] [data-testid="stMetricValue"]{font-family:var(--font-data);color:var(--text)}
+.stTabs [data-baseweb="tab-list"]{
+  gap:4px;background:var(--surface);padding:5px;border:1px solid var(--hairline);border-radius:6px;
+}
+.stTabs [data-baseweb="tab"]{border-radius:4px;color:var(--text-dim);transition:all var(--dur-fast) var(--ease-out)}
+.stTabs [aria-selected="true"]{background:var(--cyan-dim);color:var(--cyan)}
+.stButton>button,.stDownloadButton>button{
+  border-radius:5px;border:1px solid rgba(201,162,39,.45);
+  background:linear-gradient(110deg,#245a58,#645338);color:#f1eee5;
+  transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+}
+.stButton>button:hover,.stDownloadButton>button:hover{
+  transform:translateY(-1px);border-color:var(--brass);box-shadow:var(--glow-brass);color:#fff;
+}
+.stButton>button:active,.stDownloadButton>button:active{transform:scale(.98)}
+.stSelectbox>div>div,.stTextInput input,.stTextArea textarea{
+  background:#151c1f!important;border-color:var(--hairline-strong)!important;border-radius:5px!important;
+}
+.stSlider [data-testid="stThumbValue"]{color:var(--cyan)}
+.stPlotlyChart{
+  border:1px solid var(--hairline);border-radius:6px;overflow:hidden;
+  background:rgba(13,16,18,.35);
+  animation:semisim-chart-in 420ms var(--ease-out) both;
+  transition:border-color var(--dur-fast) var(--ease-out);
+}
+.stPlotlyChart:hover{border-color:rgba(34,211,238,.22)}
+hr{border-color:var(--hairline-strong)}
+.num,.metric-value{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+@keyframes semisim-chart-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes semisim-panel-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.panel,.dashboard-focus,.dashboard-note{animation:semisim-panel-in var(--dur-page) var(--ease-out) both}
+:focus-visible{outline:none;box-shadow:0 0 0 1px var(--teal)!important}
+@media(max-width:800px){
+  .block-container{padding-left:1rem;padding-right:1rem}
+  .hero{padding:22px 20px;border-radius:6px}
+  .hero h1{font-size:38px;letter-spacing:-1.5px}
+  .dashboard-focus{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style>
 <div class="hero">
   <div class="eyebrow">Semiconductor physics · interactive laboratory</div>
