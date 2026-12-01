@@ -340,6 +340,8 @@ div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(27,43,47,.92)
   --cyan-dim:rgba(34,211,238,.14);
   --brass:#c9a227;
   --brass-dim:rgba(201,162,39,.18);
+  --glow-cyan:0 0 12px rgba(34,211,238,.35);
+  --glow-brass:0 0 12px rgba(201,162,39,.35);
   --text:#e7ecef;
   --text-dim:#8a949b;
   --text-faint:#5a646b;
