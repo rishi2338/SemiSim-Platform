@@ -539,9 +539,9 @@ section[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(17,27,30
 .stApp{color:var(--lab-text)!important;background:linear-gradient(180deg,rgba(7,13,15,.75),rgba(8,14,16,.9) 48%,rgba(8,14,16,.97)),url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2400&q=85") center center / cover fixed,var(--lab-bg)!important}
 .stApp{background-attachment:scroll,fixed,scroll}
 .workspace-head{margin:22px 0 24px;padding-bottom:18px;border-bottom:1px solid var(--lab-line)}
-.workspace-head h1{font:600 clamp(30px,4vw,44px) Georgia,serif;letter-spacing:-1.3px;color:var(--lab-text);margin:8px 0}
+.workspace-head h1{font:600 clamp(30px,4vw,44px) 'Space Grotesk',sans-serif;letter-spacing:-1.3px;color:var(--lab-text);margin:8px 0}
 .workspace-head p{color:var(--lab-muted);font-size:14px;max-width:760px}
-.brand-lockup{display:flex;align-items:center;gap:12px;padding:12px 4px 20px}
+h1,h2,h3,h4,.hero h1,.workspace-head h1{font-family:'Space Grotesk','Manrope',sans-serif!important}\n.brand-lockup{display:flex;align-items:center;gap:12px;padding:12px 4px 20px}
 .brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--lab-brass);color:var(--lab-teal);font:26px Georgia,serif}
 .brand-mark span{color:var(--lab-brass)}
 .brand-name{font:600 15px "DM Mono",monospace;letter-spacing:3px;color:var(--lab-text)}
@@ -728,7 +728,7 @@ if page=="Overview":
     st.markdown('<div class="section-kicker">03 / MATERIAL CATALOGUE</div>',unsafe_allow_html=True)
     cols=st.columns(len(MATERIALS))
     for (key,item),col in zip(MATERIALS.items(),cols):
-        with col: st.markdown(f'<div class="panel"><div style="font:22px Georgia;color:#79c9c1">{key}</div><b>{item["name"]}</b><p style="font-size:10px;color:#8c9a95">{item["crystal"]}</p><div style="font:18px var(--lab-mono);color:#c8ad78">{item["Eg0"]:.2f} eV</div></div>',unsafe_allow_html=True)
+        with col: st.markdown(f'<div class="panel"><div style="font:600 22px 'Space Grotesk',sans-serif;color:#79c9c1">{key}</div><b>{item["name"]}</b><p style="font-size:10px;color:#8c9a95">{item["crystal"]}</p><div style="font:18px var(--lab-mono);color:#c8ad78">{item["Eg0"]:.2f} eV</div></div>',unsafe_allow_html=True)
 
 elif page=="Material Explorer":
     section("Material explorer.","Inspect the physical constants and application profile of each semiconductor.")
@@ -788,7 +788,7 @@ elif page=="3D Crystal Model":
         st.markdown('<div class="section-kicker">01 / THREE-DIMENSIONAL LATTICE</div>',unsafe_allow_html=True)
         st.plotly_chart(crystal_figure(material),use_container_width=True,config={"displaylogo":False,"scrollZoom":True,"responsive":True})
     with right:
-        st.markdown(f'<div class="panel"><div class="section-kicker">SELECTED MATERIAL</div><div style="font:54px Georgia;color:#79c9c1;margin-top:20px">{m["formula"]}</div><h3>{m["name"]}</h3><hr><p>CRYSTAL FAMILY<br><b>{m["crystal"]}</b></p><p>MATERIAL CLASS<br><b>{m["type"]}</b></p><p>REFERENCE Eg<br><b>{m["Eg0"]:.2f} eV</b></p></div>',unsafe_allow_html=True)
+        st.markdown(f'<div class="panel"><div class="section-kicker">SELECTED MATERIAL</div><div style="font:600 54px 'Space Grotesk',sans-serif;color:#79c9c1;margin-top:20px">{m["formula"]}</div><h3>{m["name"]}</h3><hr><p>CRYSTAL FAMILY<br><b>{m["crystal"]}</b></p><p>MATERIAL CLASS<br><b>{m["type"]}</b></p><p>REFERENCE Eg<br><b>{m["Eg0"]:.2f} eV</b></p></div>',unsafe_allow_html=True)
         st.info("Illustrative two-species teaching lattice; not an exact crystallographic unit cell or bond-length model.")
     st.markdown('<div class="section-kicker">02 / INSPECTION GUIDE</div>',unsafe_allow_html=True)
     x,y,z=st.columns(3)
@@ -852,7 +852,7 @@ elif page=="Material Optimizer":
         st.caption("The current ranking is a weighted heuristic comparison, not an experimentally validated device-performance prediction.")
     ranking=optimization_scores(application);best=ranking.iloc[0]
     with right:
-        st.markdown(f'<div class="panel"><div class="section-kicker">TOP RANKED / {application.upper()}</div><div style="font:30px Georgia;margin:10px 0">{best["Material"]}</div><div style="font:20px var(--lab-mono);color:#79c9c1">{best["Suitability (%)"]}% <span style="font:9px var(--lab-mono);color:#8c9a95">HEURISTIC SCORE</span></div></div>',unsafe_allow_html=True)
+        st.markdown(f'<div class="panel"><div class="section-kicker">TOP RANKED / {application.upper()}</div><div style="font:600 30px 'Space Grotesk',sans-serif;margin:10px 0">{best["Material"]}</div><div style="font:20px var(--lab-mono);color:#79c9c1">{best["Suitability (%)"]}% <span style="font:9px var(--lab-mono);color:#8c9a95">HEURISTIC SCORE</span></div></div>',unsafe_allow_html=True)
     fig=go.Figure(go.Bar(x=ranking["Suitability (%)"],y=ranking["Material"],orientation="h",marker=dict(color=ranking["Suitability (%)"],colorscale=[[0,"#35585a"],[1,"#78c8c0"]],line=dict(width=0)),text=ranking["Suitability (%)"].astype(str)+"%",textposition="outside"))
     fig.update_layout(title=f"Relative material score · {application}",xaxis_title="Heuristic score (%)",yaxis_title="",yaxis=dict(autorange="reversed"),xaxis=dict(range=[0,115]))
     st.plotly_chart(chart_layout(fig,360),use_container_width=True,config={"displaylogo":False})
