@@ -564,86 +564,87 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Compact, viewport-safe workspace launcher */
-.block-container{padding-bottom:3rem!important}
-.st-key-workspace-menu{
-  position:fixed!important;
-  z-index:1000001!important;
-  top:50%!important;
-  left:50%!important;
-  transform:translate(-50%,-50%)!important;
-  width:min(620px,calc(100vw - 32px))!important;
-  max-height:calc(100dvh - 32px)!important;
-  overflow-y:auto!important;
-  padding:20px 22px 22px!important;
-  border:1px solid rgba(200,173,120,.30)!important;
-  border-radius:19px!important;
-  background:linear-gradient(145deg,rgba(17,34,43,.985),rgba(12,23,39,.985))!important;
-  box-shadow:0 22px 72px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  backdrop-filter:blur(22px) saturate(130%)!important;
-  animation:workspacePop .34s cubic-bezier(.22,1,.36,1) both!important;
-  scrollbar-width:none!important;
-  -ms-overflow-style:none!important;
+/* Fixed floating workspace dock inspired by the reference navigation */
+.block-container{padding-bottom:7.5rem!important}
+.st-key-workspace-nav{
+  position:fixed!important;z-index:1000002!important;
+  left:50%!important;bottom:18px!important;top:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1040px,calc(100vw - 40px))!important;
+  padding:10px 12px 8px!important;
+  border:1px solid rgba(232,226,235,.95)!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.08)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  animation:navDockIn .42s cubic-bezier(.2,.8,.2,1) both!important;
 }
-.st-key-workspace-menu::-webkit-scrollbar,
-.st-key-workspace-menu *::-webkit-scrollbar{
-  width:0!important;height:0!important;display:none!important;
+.st-key-workspace-nav [data-testid="stHorizontalBlock"]{gap:5px!important;align-items:center!important}
+.st-key-workspace-nav [data-testid="column"]{min-width:0!important}
+.st-key-workspace-nav [data-testid="stButton"]{display:flex!important;justify-content:center!important}
+.st-key-workspace-nav [data-testid="stButton"]>button{
+  width:48px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+  padding:0!important;margin:0 auto!important;border:0!important;border-radius:15px!important;
+  background:transparent!important;color:#77747c!important;
+  font:500 22px/1 'Manrope',sans-serif!important;
+  box-shadow:none!important;transform:none!important;
+  transition:background .24s ease,color .24s ease,box-shadow .24s ease!important;
 }
-.st-key-workspace-menu:before{
-  content:"";position:fixed;z-index:-1;inset:-100vh -100vw;
-  background:rgba(2,8,15,.58);backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
+.st-key-workspace-nav [data-testid="stButton"]>button:hover,
+.st-key-workspace-nav [data-testid="stButton"]>button:active{
+  transform:none!important;background:#f9e7f0!important;color:#e83e8c!important;
+  box-shadow:none!important;border:0!important;
 }
-.st-key-workspace-menu [data-testid="stButton"]>button{
-  min-height:58px!important;height:auto!important;width:100%!important;
-  padding:10px 8px!important;white-space:normal!important;
-  border:1px solid rgba(139,174,215,.15)!important;border-radius:12px!important;
-  background:linear-gradient(145deg,rgba(28,48,61,.88),rgba(15,29,44,.94))!important;
-  color:#dce9f8!important;font:600 11px "DM Mono",Consolas,monospace!important;
-  letter-spacing:.015em!important;line-height:1.25!important;
-  transition:border-color .28s ease,background .28s ease,box-shadow .28s ease,color .28s ease!important;
+.st-key-workspace-nav .nav-caption{
+  margin-top:2px;text-align:center;white-space:nowrap;
+  color:#77747c;font:500 10px/1.2 'Manrope',sans-serif;
+  letter-spacing:.01em;pointer-events:none;
 }
-.st-key-workspace-menu [data-testid="stButton"]>button:hover{
-  transform:none!important;border-color:rgba(121,201,193,.65)!important;
-  background:linear-gradient(145deg,rgba(42,86,87,.7),rgba(27,44,62,.98))!important;
-  box-shadow:0 8px 20px rgba(0,0,0,.2)!important;color:#f3ffff!important;
+.st-key-nav-item-0 [data-testid="stButton"]>button,
+.st-key-nav-item-1 [data-testid="stButton"]>button,
+.st-key-nav-item-2 [data-testid="stButton"]>button,
+.st-key-nav-item-3 [data-testid="stButton"]>button,
+.st-key-nav-item-4 [data-testid="stButton"]>button,
+.st-key-nav-item-5 [data-testid="stButton"]>button,
+.st-key-nav-item-6 [data-testid="stButton"]>button,
+.st-key-nav-item-7 [data-testid="stButton"]>button{background:transparent!important}
+.st-key-nav-item-0:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-1:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-2:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-3:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-4:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-5:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-6:has(button[kind="primary"]) [data-testid="stButton"]>button,
+.st-key-nav-item-7:has(button[kind="primary"]) [data-testid="stButton"]>button{
+  color:#e83e8c!important;background:#fbe7f0!important;
+  box-shadow:0 3px 12px rgba(232,62,140,.10)!important;
 }
-.st-key-workspace-trigger{
-  position:fixed!important;top:76px!important;right:22px!important;
-  z-index:1000002!important;width:40px!important;min-width:40px!important;margin:0!important;
-}
-.st-key-workspace-trigger [data-testid="stButton"]>button{
-  min-width:38px!important;width:38px!important;height:36px!important;
-  padding:0!important;border-radius:10px!important;
-  border:1px solid rgba(200,173,120,.32)!important;
-  background:rgba(17,34,43,.88)!important;color:#bfe8e2!important;
-  font-size:18px!important;line-height:1!important;
-  box-shadow:0 6px 18px rgba(0,0,0,.18)!important;
-  transition:border-color .28s ease,background .28s ease,box-shadow .28s ease!important;
-  transform:none!important;
-}
-.st-key-workspace-trigger [data-testid="stButton"]>button:hover,
-.st-key-workspace-trigger [data-testid="stButton"]>button:active{
-  border-color:#79c9c1!important;background:rgba(39,83,83,.92)!important;
-  transform:none!important;
-}
-@keyframes workspacePop{
-  from{opacity:0;filter:blur(3px)}
-  to{opacity:1;filter:blur(0)}
-}
+.st-key-nav-item-0:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-1:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-2:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-3:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-4:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-5:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-6:has(button[kind="primary"]) .nav-caption,
+.st-key-nav-item-7:has(button[kind="primary"]) .nav-caption{color:#e83e8c;font-weight:700}
+@keyframes navDockIn{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
-  .st-key-workspace-menu{width:calc(100vw - 24px)!important;padding:16px 14px!important;max-height:calc(100dvh - 24px)!important}
-  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:52px!important;font-size:10px!important}
-  .st-key-workspace-trigger{top:68px!important;right:14px!important}
+  .block-container{padding-bottom:6.5rem!important}
+  .st-key-workspace-nav{width:calc(100vw - 20px)!important;bottom:10px!important;padding:8px 5px 6px!important;border-radius:19px!important}
+  .st-key-workspace-nav [data-testid="stHorizontalBlock"]{gap:1px!important}
+  .st-key-workspace-nav [data-testid="stButton"]>button{width:38px!important;min-width:32px!important;height:38px!important;min-height:38px!important;font-size:20px!important;border-radius:13px!important}
+  .st-key-workspace-nav .nav-caption{font-size:8px!important;letter-spacing:-.03em!important}
 }
-@media(max-width:480px){
-  .st-key-workspace-menu{padding:13px 11px!important;border-radius:15px!important}
-  .st-key-workspace-menu [data-testid="stHorizontalBlock"]{gap:6px!important}
-  .st-key-workspace-menu [data-testid="stButton"]>button{min-height:48px!important;padding:7px 4px!important;font-size:9px!important}
+@media(max-width:420px){
+  .st-key-workspace-nav{width:calc(100vw - 12px)!important;padding-left:3px!important;padding-right:3px!important}
+  .st-key-workspace-nav [data-testid="stHorizontalBlock"]{gap:0!important}
+  .st-key-workspace-nav [data-testid="stButton"]>button{width:34px!important;min-width:28px!important;height:36px!important;min-height:36px!important;font-size:18px!important}
+  .st-key-workspace-nav .nav-caption{font-size:7px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .st-key-workspace-menu,.st-key-workspace-menu [data-testid="stButton"]>button,
-  .st-key-workspace-trigger [data-testid="stButton"]>button{animation:none!important;transition:none!important}
+  .st-key-workspace-nav{animation:none!important}
+  .st-key-workspace-nav [data-testid="stButton"]>button{transition:none!important}
 }
 </style>
 """, unsafe_allow_html=True)
@@ -657,39 +658,28 @@ with st.sidebar:
     st.markdown('<div class="sidebar-bottom"><span class="status-dot"></span>SIMULATION ENGINE READY<div class="sidebar-version">BUILD 02.12 · MATERIAL DATABASE</div></div>',unsafe_allow_html=True)
 
 st.session_state.setdefault("workspace", "Overview")
-st.session_state.setdefault("workspace_menu_open", False)
 
 header_left, header_right = st.columns([1, 0.08], vertical_alignment="center")
 with header_left:
     st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
 
-# Keep the launcher independent of the header columns so it remains fixed
-# and reachable at every viewport width and height.
-with st.container(key="workspace-trigger"):
-    if st.button("☰", key="workspace_menu_toggle", help="Open workspace navigation"):
-        st.session_state["workspace_menu_open"] = not st.session_state["workspace_menu_open"]
-
-if st.session_state["workspace_menu_open"]:
-    with st.container(key="workspace-menu"):
-        menu_title, menu_close = st.columns([1, 0.08], vertical_alignment="center")
-        with menu_title:
-            st.markdown('<div class="eyebrow">SEMI / NAVIGATION</div><h3 style="margin:3px 0 14px;color:#f1f7f5;font-size:20px">Choose a workspace</h3>', unsafe_allow_html=True)
-        with menu_close:
-            if st.button("×", key="workspace_menu_close", help="Close navigation"):
-                st.session_state["workspace_menu_open"] = False
+# Persistent bottom workspace navigation, matching the compact icon dock in the reference.
+page_icons = ["⌂", "▱", "⚗", "◈", "∿", "◔", "◎", "▤"]
+page_labels = ["Home", "Materials", "Simulation", "Crystal", "Bands", "Analytics", "Optimize", "Reports"]
+nav_cols = st.columns(8, gap="small")
+for idx, nav_col in enumerate(nav_cols):
+    with nav_col:
+        with st.container(key=f"nav-item-{idx}"):
+            if st.button(
+                page_icons[idx],
+                key=f"workspace_select_{idx}",
+                help=WORKSPACES[idx],
+                type="primary" if st.session_state["workspace"] == WORKSPACES[idx] else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state["workspace"] = WORKSPACES[idx]
                 st.rerun()
-        workspace_icons = ["⌂", "◫", "◉", "◇", "∿", "◌", "◎", "▤"]
-        for row_start in (0, 4):
-            menu_cols = st.columns(4, gap="small")
-            for offset, menu_col in enumerate(menu_cols):
-                idx = row_start + offset
-                workspace_name = WORKSPACES[idx]
-                with menu_col:
-                    label = f"{workspace_icons[idx]}  {workspace_name}"
-                    if st.button(label, key=f"workspace_select_{idx}", use_container_width=True):
-                        st.session_state["workspace"] = workspace_name
-                        st.session_state["workspace_menu_open"] = False
-                        st.rerun()
+            st.markdown(f'<div class="nav-caption">{page_labels[idx]}</div>', unsafe_allow_html=True)
 
 page = st.session_state["workspace"]
 
