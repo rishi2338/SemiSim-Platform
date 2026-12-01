@@ -553,7 +553,7 @@ h1,h2,h3,h4,.hero h1,.workspace-head h1{font-family:'Space Grotesk','Manrope',sa
 .material-eg{margin-left:auto;color:var(--lab-brass);font:10px "DM Mono",monospace}
 .sidebar-bottom{margin-top:28px;padding:12px 5px;border-top:1px solid var(--lab-line);font:9px "DM Mono",monospace;letter-spacing:1px;color:var(--lab-teal)}
 .status-dot,.live-indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79c9c1;box-shadow:0 0 8px #79c9c1;margin-right:7px}
-.semisim-logo{display:flex;align-items:center;gap:11px;margin:2px 0 18px;width:max-content}
+.semisim-logo{display:flex;align-items:center;gap:11px;margin:12px 0 18px;width:max-content}
 .semisim-logo-mark{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(121,201,193,.62);border-radius:12px;background:linear-gradient(145deg,rgba(121,201,193,.16),rgba(200,173,120,.07));box-shadow:0 0 24px rgba(121,201,193,.10),inset 0 1px rgba(255,255,255,.08);color:#d8eee8;font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-2px}
 .semisim-logo-mark:before,.semisim-logo-mark:after{content:"";position:absolute;border:1px solid rgba(200,173,120,.62);border-radius:50%;width:25px;height:10px;transform:rotate(-38deg)}
 .semisim-logo-mark:after{width:10px;height:25px;transform:rotate(38deg);border-color:rgba(121,201,193,.55)}
