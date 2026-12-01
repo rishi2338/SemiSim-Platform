@@ -581,9 +581,13 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   background:linear-gradient(145deg,rgba(17,34,43,.985),rgba(12,23,39,.985))!important;
   box-shadow:0 22px 72px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.06)!important;
   backdrop-filter:blur(22px) saturate(130%)!important;
-  animation:workspacePop .24s cubic-bezier(.2,.8,.2,1) both!important;
-  scrollbar-width:thin;
-  scrollbar-color:rgba(121,201,193,.35) transparent;
+  animation:workspacePop .34s cubic-bezier(.22,1,.36,1) both!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+.st-key-workspace-menu::-webkit-scrollbar,
+.st-key-workspace-menu *::-webkit-scrollbar{
+  width:0!important;height:0!important;display:none!important;
 }
 .st-key-workspace-menu:before{
   content:"";position:fixed;z-index:-1;inset:-100vh -100vw;
@@ -597,10 +601,10 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   background:linear-gradient(145deg,rgba(28,48,61,.88),rgba(15,29,44,.94))!important;
   color:#dce9f8!important;font:600 11px "DM Mono",Consolas,monospace!important;
   letter-spacing:.015em!important;line-height:1.25!important;
-  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease,color .28s ease!important;
 }
 .st-key-workspace-menu [data-testid="stButton"]>button:hover{
-  transform:translateY(-2px)!important;border-color:rgba(121,201,193,.65)!important;
+  transform:translateY(-2px) scale(1.012)!important;border-color:rgba(121,201,193,.65)!important;
   background:linear-gradient(145deg,rgba(42,86,87,.7),rgba(27,44,62,.98))!important;
   box-shadow:0 8px 20px rgba(0,0,0,.2)!important;color:#f3ffff!important;
 }
@@ -615,7 +619,7 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
   background:rgba(17,34,43,.88)!important;color:#bfe8e2!important;
   font-size:18px!important;line-height:1!important;
   box-shadow:0 6px 18px rgba(0,0,0,.18)!important;
-  transition:transform .18s ease,border-color .18s ease,background .18s ease!important;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease!important;
 }
 .st-key-workspace-trigger [data-testid="stButton"]>button:hover{
   border-color:#79c9c1!important;background:rgba(39,83,83,.92)!important;
