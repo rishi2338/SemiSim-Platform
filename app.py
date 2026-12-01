@@ -100,7 +100,8 @@ def chart_layout(fig, height=360):
         paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif",color="#C7D3E2"),
         xaxis=dict(showgrid=False,zeroline=False),yaxis=dict(gridcolor="rgba(150,175,210,.12)",zeroline=False),
-        hoverlabel=dict(bgcolor="#101C2B",font_color="#F3F7FC"))
+        hoverlabel=dict(bgcolor="#101C2B",font_color="#F3F7FC"),
+        transition=dict(duration=650,easing="cubic-in-out"))
     return fig
 
 def make_pdf(result, student, experiment, notes):
@@ -160,6 +161,29 @@ hr{border-color:var(--line)}
 footer{visibility:hidden}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.12);opacity:1}}
+/* Ambient laboratory motion */
+.stApp:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;background-image:linear-gradient(rgba(91,174,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(91,174,220,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 82%);animation:gridDrift 28s linear infinite}
+.stApp:after{content:"";position:fixed;width:420px;height:420px;right:-180px;bottom:4%;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(91,117,255,.12),rgba(91,117,255,0) 68%);filter:blur(12px);animation:orbFloat 13s ease-in-out infinite alternate}
+.block-container{position:relative;z-index:1}
+.hero{isolation:isolate}
+.hero:before{animation:pulse 6s ease-in-out infinite,orbFloat 15s ease-in-out infinite alternate}
+.hero-tag{position:relative;overflow:hidden}
+.hero-tag:before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:#67e7ff;box-shadow:0 0 9px #67e7ff;animation:signal 1.8s ease-in-out infinite}
+.hero-tag{font-size:0}
+.hero-tag:after{content:"LIVE SIMULATION ENVIRONMENT   /   PYTHON + STREAMLIT";font:11px 'DM Mono',monospace;letter-spacing:0}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(103,220,255,.055) 48%,transparent 72%);transform:translateX(-130%);transition:transform .8s ease}
+.panel:hover:before{transform:translateX(130%)}
+div[data-testid="stMetric"]{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+div[data-testid="stMetric"]:hover{transform:translateY(-4px);border-color:rgba(91,213,245,.35);box-shadow:0 16px 36px rgba(16,139,185,.13)}
+.stPlotlyChart{animation:chartEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.stTabs [data-baseweb="tab"]{transition:background .2s ease,color .2s ease,transform .2s ease}
+.stTabs [data-baseweb="tab"]:hover{transform:translateY(-1px);color:#eafaff}
+.stButton>button:active,.stDownloadButton>button:active{transform:scale(.98)}
+@keyframes signal{0%,100%{opacity:.55;box-shadow:0 0 5px #67e7ff}50%{opacity:1;box-shadow:0 0 15px #67e7ff}}
+@keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:0 54px,54px 0}}
+@keyframes orbFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-34px,24px,0)}}
+@keyframes chartEnter{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="hero">
