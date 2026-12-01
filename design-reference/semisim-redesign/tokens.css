@@ -1,0 +1,55 @@
+/* ============================================================
+   SemiSim - Design Tokens ("Monolith / Flux" hybrid)
+   Single source of truth for color, type, spacing, elevation.
+   ============================================================ */
+
+:root {
+  --bg: #111416;
+  --surface: #16191c;
+  --surface-hover: #1b1f23;
+  --surface-sunken: #0d1012;
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.12);
+  --teal: #14b8a6;
+  --teal-dim: rgba(20, 184, 166, 0.16);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34, 211, 238, 0.14);
+  --brass: #c9a227;
+  --brass-dim: rgba(201, 162, 39, 0.18);
+  --danger: #e5484d;
+  --text: #e7ecef;
+  --text-dim: #8a949b;
+  --text-faint: #5a646b;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-data: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-stat: 1.75rem;
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --ls-caps: 0.08em;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --rail-w: 56px;
+  --col-w: 300px;
+  --radius: 6px;
+  --hairline-focus: 0 0 0 1px var(--teal);
+  --glow-cyan: 0 0 12px rgba(34, 211, 238, 0.35);
+  --glow-brass: 0 0 12px rgba(201, 162, 39, 0.35);
+  --dur-fast: 150ms;
+  --dur-page: 220ms;
+  --dur-morph: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+@media (max-width: 768px) {
+  :root { --rail-w: 0px; --col-w: 0px; }
+}
