@@ -474,7 +474,40 @@ section[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(17,27,30
 
 /* SEMISIM COMPLETE VISUAL SYSTEM */
 :root{--lab-bg:#0b1113;--lab-panel:rgba(17,28,30,.9);--lab-line:rgba(208,204,183,.15);--lab-text:#edf1ed;--lab-muted:#9aa8a4;--lab-teal:#79c9c1;--lab-brass:#c8ad78;--lab-mono:"DM Mono",Consolas,monospace}
-.stApp{color:var(--lab-text)!important;background:linear-gradient(180deg,rgba(7,13,15,.75),rgba(8,14,16,.9) 48%,rgba(8,14,16,.97)),url("https://images.unsplash.com/photo-151877066WORKSPACES = ["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"]
+.stApp{color:var(--lab-text)!important;background:linear-gradient(180deg,rgba(7,13,15,.75),rgba(8,14,16,.9) 48%,rgba(8,14,16,.97)),url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2400&q=85") center center / cover fixed,var(--lab-bg)!important}
+.stApp{background-attachment:scroll,fixed,scroll}
+.workspace-head{margin:22px 0 24px;padding-bottom:18px;border-bottom:1px solid var(--lab-line)}
+.workspace-head h1{font:600 clamp(30px,4vw,44px) Georgia,serif;letter-spacing:-1.3px;color:var(--lab-text);margin:8px 0}
+.workspace-head p{color:var(--lab-muted);font-size:14px;max-width:760px}
+.brand-lockup{display:flex;align-items:center;gap:12px;padding:12px 4px 20px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--lab-brass);color:var(--lab-teal);font:26px Georgia,serif}
+.brand-mark span{color:var(--lab-brass)}
+.brand-name{font:600 15px "DM Mono",monospace;letter-spacing:3px;color:var(--lab-text)}
+.brand-sub,.side-label,.sidebar-version{font:9px "DM Mono",monospace;letter-spacing:1.5px;color:var(--lab-muted)}
+.sidebar-rule{height:1px;background:var(--lab-line);margin:12px 0}
+.side-label{margin:15px 4px 8px;color:var(--lab-brass)}
+.material-index{display:flex;align-items:center;gap:9px;padding:8px 5px;border-bottom:1px solid rgba(208,204,183,.07);font-size:11px;color:var(--lab-muted)}
+.material-symbol{width:35px;color:var(--lab-teal);font:14px Georgia,serif}
+.material-eg{margin-left:auto;color:var(--lab-brass);font:10px "DM Mono",monospace}
+.sidebar-bottom{margin-top:28px;padding:12px 5px;border-top:1px solid var(--lab-line);font:9px "DM Mono",monospace;letter-spacing:1px;color:var(--lab-teal)}
+.status-dot,.live-indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79c9c1;box-shadow:0 0 8px #79c9c1;margin-right:7px}
+.topline{display:flex;justify-content:space-between;gap:12px;padding:4px 0 14px;border-bottom:1px solid var(--lab-line);font:9px "DM Mono",monospace;letter-spacing:1.3px;color:var(--lab-muted)}
+.topline-mark{color:var(--lab-brass);font-size:12px}
+.topline-divider{color:var(--lab-brass);padding:0 7px}
+.topline-right{color:var(--lab-teal)}
+div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-line)}
+.stTabs [data-baseweb="tab-list"]{background:var(--lab-panel);border-color:var(--lab-line)}
+.stTabs [aria-selected="true"]{background:rgba(121,201,193,.13);color:var(--lab-teal)}
+.stButton>button,.stDownloadButton>button{border-color:rgba(200,173,120,.45);background:linear-gradient(110deg,#315e61,#6c5b43)}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:var(--lab-brass);box-shadow:0 8px 25px rgba(151,128,85,.18)}
+.stSelectbox>div>div,.stTextInput input,.stTextArea textarea{background:#142126!important;border-color:var(--lab-line)!important}
+.stPlotlyChart{border:1px solid var(--lab-line);border-radius:8px;overflow:hidden;background:rgba(17,29,33,.28)}
+@media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+""")
+
+WORKSPACES = ["Overview","Material Explorer","Simulation Lab","3D Crystal Model","Energy Band Studio","Analytics","Material Optimizer","Lab Report"]
 
 with st.sidebar:
     st.markdown('<div class="brand-lockup"><div class="brand-mark">S<span>.</span></div><div><div class="brand-name">SEMISIM</div><div class="brand-sub">SEMICONDUCTOR LAB</div></div></div><div class="sidebar-rule"></div><div class="side-label">WORKSPACES</div>',unsafe_allow_html=True)
