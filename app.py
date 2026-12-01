@@ -564,7 +564,7 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Floating workspace navigation inspired by the reference bottom-tab bar */
+/* Expandable floating workspace navigation */
 .block-container{padding-bottom:7.5rem!important}
 div[data-testid="stRadio"]:has(input[type="radio"]){
   position:fixed!important;
@@ -572,47 +572,50 @@ div[data-testid="stRadio"]:has(input[type="radio"]){
   left:calc(50% + 10.5rem)!important;
   bottom:18px!important;
   transform:translateX(-50%)!important;
-  width:min(1100px,calc(100vw - 23rem))!important;
+  width:78px!important;
   margin:0!important;
-  padding:9px 12px!important;
-  border:1px solid rgba(200,173,120,.22)!important;
+  padding:9px!important;
+  border:1px solid rgba(200,173,120,.25)!important;
   border-radius:18px!important;
-  background:rgba(14,25,28,.92)!important;
+  background:rgba(14,25,28,.94)!important;
   box-shadow:0 16px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045)!important;
   backdrop-filter:blur(22px) saturate(130%)!important;
   -webkit-backdrop-filter:blur(22px) saturate(130%)!important;
+  overflow:hidden!important;
+  transition:width .42s cubic-bezier(.2,.8,.2,1),padding .32s ease,border-radius .32s ease,box-shadow .32s ease!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]) > label{display:none!important}
+div[data-testid="stRadio"]:has(input[type="radio"])>label{display:none!important}
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]{
   display:flex!important;
   flex-direction:row!important;
   align-items:center!important;
-  justify-content:space-between!important;
+  justify-content:center!important;
   gap:5px!important;
   width:100%!important;
-  overflow-x:auto!important;
-  scrollbar-width:none!important;
+  overflow:hidden!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]::-webkit-scrollbar{display:none}
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{
   display:flex!important;
-  flex:1 0 auto!important;
-  flex-direction:row!important;
+  flex:0 0 0!important;
   align-items:center!important;
   justify-content:center!important;
   gap:8px!important;
-  min-height:46px!important;
+  width:0!important;
   min-width:0!important;
-  padding:0 13px!important;
+  min-height:46px!important;
+  padding:0!important;
   margin:0!important;
   border:1px solid transparent!important;
   border-radius:13px!important;
   background:transparent!important;
   color:#9eaaa5!important;
-  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease!important;
+  opacity:0!important;
+  overflow:hidden!important;
   white-space:nowrap!important;
+  transition:flex .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),padding .3s ease,opacity .2s ease,background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease!important;
 }
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:before{
+  content:"";
   display:inline-grid!important;
   place-items:center!important;
   width:19px!important;
@@ -631,16 +634,45 @@ div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nt
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(6):before{content:"◌"}
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(7):before{content:"◎"}
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:nth-child(8):before{content:"▤"}
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:hover{
+/* Closed state: show only the active workspace icon. */
+div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked){
+  flex:0 0 46px!important;
+  width:46px!important;
+  opacity:1!important;
+  background:linear-gradient(110deg,rgba(82,164,154,.24),rgba(200,173,120,.14))!important;
+  border-color:rgba(121,201,193,.3)!important;
+  color:#eaf6ef!important;
+}
+/* Open state: expand on hover or keyboard focus, revealing all workspaces. */
+div[data-testid="stRadio"]:has(input[type="radio"]):hover,
+div[data-testid="stRadio"]:has(input[type="radio"]):focus-within{
+  width:min(1100px,calc(100vw - 23rem))!important;
+  padding:9px 12px!important;
+  border-radius:18px!important;
+  box-shadow:0 20px 56px rgba(0,0,0,.44),0 0 0 1px rgba(121,201,193,.08)!important;
+}
+div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"],
+div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"]{
+  justify-content:space-between!important;
+}
+div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label,
+div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label{
+  flex:1 1 auto!important;
+  width:auto!important;
+  padding:0 13px!important;
+  opacity:1!important;
+}
+div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label:hover,
+div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label:hover{
   background:rgba(121,201,193,.075)!important;
   color:#e7f0eb!important;
   transform:translateY(-1px)!important;
 }
-div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked){
+div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label:has(input:checked),
+div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label:has(input:checked){
   background:linear-gradient(110deg,rgba(82,164,154,.23),rgba(200,173,120,.13))!important;
   border-color:rgba(121,201,193,.28)!important;
   box-shadow:inset 0 0 0 1px rgba(121,201,193,.045),0 5px 18px rgba(0,0,0,.16)!important;
-  color:#eaf6ef!important;
 }
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:has(input:checked):before{color:#c8ad78!important}
 div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label p{
@@ -655,11 +687,14 @@ div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label:fo
   outline-offset:2px!important;
 }
 @media(max-width:1100px){
-  div[data-testid="stRadio"]:has(input[type="radio"]){left:50%!important;width:calc(100vw - 28px)!important;bottom:10px!important}
-  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"]{justify-content:flex-start!important}
-  div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{padding:0 12px!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]){left:50%!important;bottom:10px!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]):hover,
+  div[data-testid="stRadio"]:has(input[type="radio"]):focus-within{width:calc(100vw - 28px)!important}
+  div[data-testid="stRadio"]:has(input[type="radio"]):hover [role="radiogroup"] label,
+  div[data-testid="stRadio"]:has(input[type="radio"]):focus-within [role="radiogroup"] label{padding:0 10px!important}
 }
 @media(prefers-reduced-motion:reduce){
+  div[data-testid="stRadio"]:has(input[type="radio"]),
   div[data-testid="stRadio"]:has(input[type="radio"]) [role="radiogroup"] label{transition:none!important}
 }
 </style>
