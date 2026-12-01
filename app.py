@@ -96,6 +96,38 @@ def crystal_figure(material):
     return fig
 
 
+
+def dashboard_crystal_figure(material="Si"):
+    """Rotating 3D lattice preview for the overview command center."""
+    fig = crystal_figure(material)
+    frames = []
+    for step in range(48):
+        angle = step * (2 * math.pi / 48)
+        eye = {"x": 1.8 * math.cos(angle), "y": 1.8 * math.sin(angle), "z": 1.25}
+        frames.append(go.Frame(name=str(step), layout={"scene": {"camera": {"eye": eye}}}))
+    fig.frames = frames
+    fig.update_layout(
+        height=430,
+        title={"text": "LIVE LATTICE / ROTATING UNIT CELL", "x": 0.04, "y": 0.96,
+               "font": {"size": 12, "color": "#bda77f"}},
+        scene={"camera": {"eye": {"x": 1.8, "y": 0.0, "z": 1.25},
+                          "projection": {"type": "perspective"}}},
+        updatemenus=[dict(type="buttons", showactive=False, direction="left",
+            x=0.04, y=0.02, xanchor="left", yanchor="bottom",
+            buttons=[
+                dict(label="▶ ROTATE", method="animate",
+                     args=[None, {"frame": {"duration": 85, "redraw": True},
+                                  "transition": {"duration": 0}, "fromcurrent": True}]),
+                dict(label="Ⅱ PAUSE", method="animate",
+                     args=[[None], {"mode": "immediate",
+                                    "frame": {"duration": 0, "redraw": False},
+                                    "transition": {"duration": 0}}])
+            ])],
+        transition={"duration": 0},
+        uirevision=f"lattice-{material}"
+    )
+    return fig
+
 def energy_band_figure(material, temp_c, doping_log10):
     """Illustrative band-edge diagram tied to the selected material's Varshni Eg."""
     eg = bandgap(material, temp_c)
@@ -273,6 +305,22 @@ div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(27,43,47,.92)
 .stSelectbox>div>div,.stTextInput input,.stTextArea textarea{background:#142126!important;border-color:rgba(193,183,158,.19)!important}
 .stPlotlyChart{border:1px solid rgba(193,183,158,.10);border-radius:16px;overflow:hidden;background:rgba(17,29,33,.28)}
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:18px}.hero h1{font-size:40px}.block-container{padding-left:1rem;padding-right:1rem}}
+
+/* Dashboard command-center refinement */
+.dashboard-focus{min-height:430px;padding:28px!important;background:linear-gradient(150deg,rgba(31,57,59,.94),rgba(18,31,35,.96))!important}
+.dashboard-focus h3{font-size:clamp(23px,2.4vw,32px);line-height:1.16;letter-spacing:-1.2px;margin:16px 0 12px;color:#f0eee7}
+.dashboard-focus p,.dashboard-note p{color:#aab8b5;line-height:1.7;font-size:13px}
+.focus-rule{height:1px;background:linear-gradient(90deg,rgba(131,203,209,.6),rgba(193,183,158,.12),transparent);margin:24px 0}
+.focus-stat{display:flex;align-items:center;gap:14px;margin:17px 0}
+.focus-stat span{font-size:25px;font-weight:800;letter-spacing:-1px;color:#9bd5d2;min-width:48px}
+.focus-stat small{font:10px 'DM Mono',monospace;letter-spacing:1.3px;color:#a5adae}
+.dashboard-note{margin-top:14px;padding:22px!important}
+.dashboard-note b{display:block;color:#e7e7df;font-size:12px;margin-top:13px}
+.dashboard-note p{margin:3px 0 0 0;font-size:12px}
+.stPlotlyChart{transition:filter .3s ease,transform .3s ease}
+.stPlotlyChart:hover{filter:brightness(1.045)}
+@media(max-width:900px){.dashboard-focus{min-height:0}.dashboard-focus h3{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.stPlotlyChart,.dashboard-focus,.dashboard-note{transition:none!important}}
 </style>
 <div class="hero">
   <div class="eyebrow">Semiconductor physics · interactive laboratory</div>
@@ -305,6 +353,17 @@ if page=="Overview":
     with a: metric_card("Material library","05","ELEMENTAL + COMPOUND")
     with b: metric_card("Physics engine","3 MODELS","BANDGAP · CARRIERS · CONDUCTIVITY")
     with c: metric_card("Visualization","3D + 2D","INTERACTIVE PLOTS")
+    st.write("")
+    preview_left, preview_right = st.columns([1.18, 0.82], gap="large")
+    with preview_left:
+        st.markdown('<div class="section-kicker">LIVE STRUCTURE / 3D VIEW</div>', unsafe_allow_html=True)
+        preview_material = st.selectbox("LATTICE MATERIAL", list(MATERIALS),
+            format_func=lambda k: f'{MATERIALS[k]["name"]} · {k}', key="overview_lattice")
+        st.plotly_chart(dashboard_crystal_figure(preview_material), use_container_width=True,
+            config={"displaylogo": False, "scrollZoom": True, "responsive": True})
+    with preview_right:
+        st.markdown('<div class="panel dashboard-focus"><div class="section-kicker">SIMULATION STATUS</div><h3>Material intelligence, in motion.</h3><p>Move from atomic structure to measurable electrical behaviour. Explore the lattice, then open a workspace to tune temperature, doping and illumination.</p><div class="focus-rule"></div><div class="focus-stat"><span>05</span><small>SEMICONDUCTOR MATERIALS</small></div><div class="focus-stat"><span>08</span><small>INTERACTIVE WORKSPACES</small></div><div class="focus-stat"><span>3D</span><small>ROTATE · ZOOM · INSPECT</small></div></div>', unsafe_allow_html=True)
+        st.markdown('<div class="panel dashboard-note"><div class="section-kicker">QUICK START</div><b>01 / Choose a material</b><p>Start in Material Explorer.</p><b>02 / Set experiment conditions</b><p>Use Simulation Lab to calculate the response.</p><b>03 / Inspect the physics</b><p>Open Energy Band Studio for band edges and carrier motion.</p></div>', unsafe_allow_html=True)
     st.write("")
     left,right=st.columns([1.25,1])
     with left:
