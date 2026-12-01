@@ -553,6 +553,13 @@ h1,h2,h3,h4,.hero h1,.workspace-head h1{font-family:'Space Grotesk','Manrope',sa
 .material-eg{margin-left:auto;color:var(--lab-brass);font:10px "DM Mono",monospace}
 .sidebar-bottom{margin-top:28px;padding:12px 5px;border-top:1px solid var(--lab-line);font:9px "DM Mono",monospace;letter-spacing:1px;color:var(--lab-teal)}
 .status-dot,.live-indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79c9c1;box-shadow:0 0 8px #79c9c1;margin-right:7px}
+.semisim-logo{display:flex;align-items:center;gap:11px;margin:2px 0 18px;width:max-content}
+.semisim-logo-mark{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(121,201,193,.62);border-radius:12px;background:linear-gradient(145deg,rgba(121,201,193,.16),rgba(200,173,120,.07));box-shadow:0 0 24px rgba(121,201,193,.10),inset 0 1px rgba(255,255,255,.08);color:#d8eee8;font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-2px}
+.semisim-logo-mark:before,.semisim-logo-mark:after{content:"";position:absolute;border:1px solid rgba(200,173,120,.62);border-radius:50%;width:25px;height:10px;transform:rotate(-38deg)}
+.semisim-logo-mark:after{width:10px;height:25px;transform:rotate(38deg);border-color:rgba(121,201,193,.55)}
+.semisim-logo-name{font:650 15px 'Space Grotesk',sans-serif;letter-spacing:3px;color:var(--lab-text)}
+.semisim-logo-sub{margin-top:3px;font:8px 'DM Mono',monospace;letter-spacing:2px;color:var(--lab-muted)}
+@media(max-width:600px){.semisim-logo{margin-bottom:14px}.semisim-logo-mark{width:36px;height:36px}}
 .topline{display:flex;justify-content:space-between;gap:12px;padding:4px 0 14px;border-bottom:1px solid var(--lab-line);font:9px "DM Mono",monospace;letter-spacing:1.3px;color:var(--lab-muted)}
 .topline-mark{color:var(--lab-brass);font-size:12px}
 .topline-divider{color:var(--lab-brass);padding:0 7px}
@@ -687,6 +694,7 @@ st.session_state.setdefault("workspace", "Overview")
 
 header_left, header_right = st.columns([1, 0.08], vertical_alignment="center")
 with header_left:
+    st.markdown('<div class="semisim-logo"><div class="semisim-logo-mark">S</div><div><div class="semisim-logo-name">SEMISIM</div><div class="semisim-logo-sub">SEMICONDUCTOR LAB</div></div></div>',unsafe_allow_html=True)
     st.markdown('<div class="topline"><div><span class="topline-mark">S /</span> RESEARCH ENVIRONMENT <span class="topline-divider">/</span> SEMICONDUCTOR PHYSICS</div><div class="topline-right"><span class="live-indicator"></span> LOCAL SIMULATION <span class="topline-divider">·</span> SESSION ACTIVE</div></div>',unsafe_allow_html=True)
 
 # Persistent bottom workspace navigation, matching the compact icon dock in the reference.
