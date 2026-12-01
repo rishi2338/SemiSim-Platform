@@ -567,6 +567,21 @@ div[data-testid="stMetric"]{background:var(--lab-panel);border-color:var(--lab-l
 @media(max-width:800px){.hero{padding:24px 22px;border-radius:8px}.hero h1{font-size:38px}.block-container{padding-left:1rem;padding-right:1rem}.topline{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.stApp{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+/* Remove Streamlit's sidebar expand/collapse chevron control (the >> strip). */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"],
+button[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"]{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  min-width:0!important;
+  height:0!important;
+  padding:0!important;
+  margin:0!important;
+  pointer-events:none!important;
+}
+
 /* Transparent floating workspace dock with fixed-position hover popups */
 .block-container{padding-bottom:7.5rem!important}
 .st-key-workspace-nav{
